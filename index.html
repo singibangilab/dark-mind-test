@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B0B10">
+<title>숨은 본성 테스트 — 호기심연구소</title>
+<meta name="description" content="8개의 질문으로 읽는 나의 숨은 본성과 그림자. 1분이면 끝나는 무료 심리 테스트.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="숨은 본성 테스트 — 남들 앞에선 웃지만, 진짜 당신은 어떤 얼굴인가요?">
+<meta property="og:description" content="8개의 질문이 당신이 숨겨온 본성과 그림자를 읽어냅니다. 결과는 무료.">
+<meta property="og:site_name" content="호기심연구소">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0B10;
+    --bg-2:#0E0A14;
+    --panel:rgba(255,255,255,.045);
+    --panel-2:rgba(255,255,255,.07);
+    --line:rgba(255,255,255,.09);
+    --line-2:rgba(255,255,255,.16);
+    --ink:#F3F0F8;
+    --ink-2:#C6C0D2;
+    --muted:#8B8598;
+    --crimson:#FF3B63;
+    --crimson-2:#D31E48;
+    --violet:#8B5CF6;
+    --violet-2:#6D3BF5;
+    --gold:#E9C9A0;
+    --sans:'Noto Sans KR','Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+    --serif:'Noto Serif KR','Apple SD Gothic Neo',serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:15px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+  }
+  body::before{
+    content:"";
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(720px 420px at 50% -12%, rgba(255,59,99,.20), transparent 62%),
+      radial-gradient(600px 520px at 108% 42%, rgba(139,92,246,.16), transparent 60%),
+      radial-gradient(560px 480px at -12% 88%, rgba(255,59,99,.10), transparent 60%),
+      linear-gradient(180deg,#0B0B10 0%,#0D0A13 45%,#0B0B10 100%);
+  }
+  body::after{
+    content:"";
+    position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  }
+
+  .app{
+    position:relative;z-index:1;
+    width:100%;max-width:430px;margin:0 auto;
+    min-height:100vh;min-height:100dvh;
+    display:flex;flex-direction:column;
+    padding:0 22px;
+    padding-top:max(18px, env(safe-area-inset-top));
+    padding-bottom:max(18px, env(safe-area-inset-bottom));
+    background:linear-gradient(180deg, rgba(255,255,255,.018), rgba(255,255,255,0) 30%);
+    border-left:1px solid rgba(255,255,255,.05);
+    border-right:1px solid rgba(255,255,255,.05);
+    overflow:hidden;
+  }
+  @media (min-width:480px){
+    .app{min-height:100vh;box-shadow:0 0 90px rgba(0,0,0,.65)}
+    body{background:#07070B}
+  }
+
+  /* ---------- top bar ---------- */
+  .top{
+    display:flex;align-items:center;justify-content:space-between;
+    height:38px;flex:0 0 auto;
+  }
+  .brand{display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:700;letter-spacing:.02em;color:var(--ink-2)}
+  .mark{
+    width:19px;height:19px;border-radius:50%;position:relative;flex:0 0 auto;
+    background:conic-gradient(from 210deg,#FF3B63,#8B5CF6 55%,#2A1030 88%,#FF3B63);
+    box-shadow:0 0 12px rgba(255,59,99,.45);
+  }
+  .mark::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--bg);transform:translateX(32%)}
+  .top-tag{
+    font-size:9.5px;letter-spacing:.22em;font-weight:700;color:var(--muted);
+    padding:5px 8px;border:1px solid var(--line);border-radius:6px;
+  }
+
+  /* ---------- screens ---------- */
+  .screen{display:none;flex:1 0 auto;flex-direction:column;padding-top:14px}
+  .screen.is-active{display:flex;animation:screenIn .5s cubic-bezier(.22,.61,.36,1) both}
+  @keyframes screenIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  /* ---------- intro ---------- */
+  .badge{
+    display:inline-flex;align-items:center;gap:7px;align-self:flex-start;
+    font-size:11px;font-weight:700;letter-spacing:.05em;color:#FFC2CE;
+    background:rgba(255,59,99,.10);border:1px solid rgba(255,59,99,.28);
+    padding:7px 11px;border-radius:999px;
+  }
+  .badge i{width:5px;height:5px;border-radius:50%;background:var(--crimson);box-shadow:0 0 8px var(--crimson);animation:blink 2.2s ease-in-out infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+
+  .hero{margin-top:20px}
+  .hero h1{
+    margin:0;font-size:33px;line-height:1.36;font-weight:800;letter-spacing:-.035em;
+  }
+  .hero h1 .dim{color:#ADA6BC}
+  .hero h1 .hl{
+    background:linear-gradient(96deg,#FF5A78 0%,#FF3B63 42%,#A96BFF 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p{
+    margin:16px 0 0;font-size:14px;line-height:1.72;color:var(--muted);font-weight:400;
+  }
+  .hero p b{color:var(--ink-2);font-weight:600}
+
+  .preview{
+    margin-top:24px;padding:15px 16px 13px;border-radius:16px;
+    border:1px solid rgba(255,255,255,.07);
+    background:linear-gradient(180deg,rgba(255,255,255,.038),rgba(255,255,255,.012));
+  }
+  .pv-head{display:flex;align-items:center;justify-content:space-between}
+  .pv-head b{font-size:9.5px;font-weight:800;letter-spacing:.13em;color:#8C86A0}
+  .pv-head span{font-size:9px;font-weight:700;letter-spacing:.08em;color:#6B6579;padding:3px 7px;border:1px solid rgba(255,255,255,.09);border-radius:99px}
+  .pv-row{display:flex;align-items:center;gap:10px;margin-top:11px}
+  .pv-row em{flex:0 0 84px;font-style:normal;font-size:11px;color:#9E97AE;letter-spacing:-.01em}
+  .pv-row i{position:relative;flex:1;height:5px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden}
+  .pv-row i::after{content:"";position:absolute;inset:0;width:var(--w);border-radius:99px;background:linear-gradient(90deg,rgba(255,59,99,.62),rgba(139,92,246,.55))}
+  .pv-foot{margin:13px 0 0;font-size:10px;color:#6B6579;text-align:center;letter-spacing:-.01em}
+
+  .facts{
+    display:flex;align-items:stretch;margin-top:22px;
+    background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));
+    border:1px solid var(--line);border-radius:16px;padding:15px 4px;
+  }
+  .fact{flex:1;text-align:center;position:relative}
+  .fact + .fact::before{content:"";position:absolute;left:0;top:12%;height:76%;width:1px;background:var(--line)}
+  .fact strong{display:block;font-size:16px;font-weight:800;letter-spacing:-.01em}
+  .fact span{display:block;margin-top:3px;font-size:10.5px;color:var(--muted);letter-spacing:.01em}
+
+  .spacer{flex:1 1 auto;min-height:18px}
+
+  .cta{
+    width:100%;border:0;cursor:pointer;font-family:inherit;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    height:57px;border-radius:16px;
+    font-size:16px;font-weight:800;letter-spacing:-.01em;color:#fff;
+    background:linear-gradient(120deg,#FF3B63 0%,#E02550 48%,#8B5CF6 132%);
+    box-shadow:0 12px 30px -12px rgba(255,59,99,.75), 0 0 0 1px rgba(255,255,255,.10) inset;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .cta:active{transform:scale(.985)}
+  .cta small{font-size:11px;font-weight:600;opacity:.75}
+
+  .social{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:15px}
+  .avatars{display:flex}
+  .avatars span{
+    width:19px;height:19px;border-radius:50%;border:1.5px solid #0B0B10;margin-left:-6px;
+    background:linear-gradient(140deg,#4B3A66,#2A2233);
+  }
+  .avatars span:first-child{margin-left:0}
+  .avatars span:nth-child(2){background:linear-gradient(140deg,#6B3B52,#2A1C25)}
+  .avatars span:nth-child(3){background:linear-gradient(140deg,#3B4A6B,#1C2029)}
+  .avatars span:nth-child(4){background:linear-gradient(140deg,#5C4B33,#241F17)}
+  .social p{margin:0;font-size:11.5px;color:var(--muted)}
+  .social p b{color:var(--ink-2);font-weight:700}
+
+  .disclaimer{
+    margin:20px 0 0;font-size:10.5px;line-height:1.6;color:#6D6779;text-align:center;
+  }
+
+  /* ---------- quiz ---------- */
+  .quiz-top{display:flex;align-items:center;gap:12px;height:34px;flex:0 0 auto}
+  .back{
+    width:32px;height:32px;flex:0 0 auto;border-radius:50%;
+    background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--ink-2);
+    display:grid;place-items:center;cursor:pointer;font-size:15px;font-family:inherit;
+  }
+  .back:active{background:rgba(255,255,255,.1)}
+  .track{flex:1;height:4px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+  .track i{
+    display:block;height:100%;width:0%;border-radius:99px;
+    background:linear-gradient(90deg,#FF3B63,#B662FF);
+    transition:width .45s cubic-bezier(.3,.7,.3,1);
+    box-shadow:0 0 10px rgba(255,59,99,.55);
+  }
+  .counter{font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--muted);font-variant-numeric:tabular-nums}
+
+  .q-body{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;padding:10px 0 64px}
+  .q-block{margin-top:0}
+  .q-block.anim{animation:qIn .42s cubic-bezier(.22,.61,.36,1) both}
+  @keyframes qIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .q-cat{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.12em;color:#FF8FA3}
+  .q-cat::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,rgba(255,59,99,.35),transparent)}
+  .q-text{margin:14px 0 0;font-size:23px;line-height:1.45;font-weight:700;letter-spacing:-.025em;white-space:pre-line}
+
+  .options{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+  .option{
+    width:100%;text-align:left;cursor:pointer;font-family:inherit;
+    display:flex;align-items:center;gap:12px;
+    padding:15px 15px;min-height:60px;
+    border-radius:15px;border:1px solid var(--line);
+    background:linear-gradient(180deg,rgba(255,255,255,.052),rgba(255,255,255,.022));
+    color:var(--ink-2);font-size:14px;line-height:1.5;font-weight:400;
+    word-break:keep-all;overflow-wrap:anywhere;
+    transition:border-color .18s ease, background .18s ease, transform .18s ease, color .18s ease;
+  }
+  .option:nth-child(1){animation:optIn .42s .04s cubic-bezier(.22,.61,.36,1) both}
+  .option:nth-child(2){animation:optIn .42s .10s cubic-bezier(.22,.61,.36,1) both}
+  .option:nth-child(3){animation:optIn .42s .16s cubic-bezier(.22,.61,.36,1) both}
+  .option:nth-child(4){animation:optIn .42s .22s cubic-bezier(.22,.61,.36,1) both}
+  @keyframes optIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .opt-key{
+    flex:0 0 auto;width:24px;height:24px;border-radius:50%;
+    display:grid;place-items:center;font-size:11px;font-weight:800;
+    color:var(--muted);border:1px solid var(--line-2);
+    transition:all .18s ease;
+  }
+  .option:active{transform:scale(.99)}
+  .option.is-picked{
+    border-color:rgba(255,59,99,.75);
+    background:linear-gradient(180deg,rgba(255,59,99,.18),rgba(255,59,99,.07));
+    color:#fff;
+    box-shadow:0 0 0 1px rgba(255,59,99,.25), 0 10px 24px -14px rgba(255,59,99,.9);
+  }
+  .option.is-picked .opt-key{background:var(--crimson);border-color:var(--crimson);color:#fff}
+  .q-hint{margin:22px 0 0;text-align:center;font-size:11px;color:#6F6981}
+  .q-dots{display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 0 14px;flex:0 0 auto}
+  .q-dots i{width:5px;height:5px;border-radius:99px;background:rgba(255,255,255,.13);transition:all .35s ease}
+  .q-dots i.done{background:rgba(255,59,99,.8)}
+  .q-dots i.now{width:18px;background:linear-gradient(90deg,#FF3B63,#B662FF);box-shadow:0 0 8px rgba(255,59,99,.55)}
+
+  /* ---------- loading ---------- */
+  #screen-loading{align-items:center;justify-content:center;text-align:center;padding-bottom:40px}
+  .orb{width:126px;height:126px;position:relative;margin-bottom:38px}
+  .orb::before{
+    content:"";position:absolute;inset:0;border-radius:50%;
+    background:conic-gradient(from 0deg,transparent 0deg,#FF3B63 90deg,#8B5CF6 190deg,transparent 300deg);
+    filter:blur(7px);animation:spin 2.6s linear infinite;opacity:.9;
+  }
+  .orb::after{content:"";position:absolute;inset:5px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#15101F,#0B0B10 70%)}
+  .orb .eye{
+    position:absolute;inset:0;display:grid;place-items:center;z-index:2;
+    font-size:13px;letter-spacing:.3em;color:#FF8FA3;text-indent:.3em;
+    animation:pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+  .ring{
+    position:absolute;inset:-10px;border-radius:50%;border:1px solid rgba(255,59,99,.18);
+    animation:ring 3s ease-out infinite;
+  }
+  @keyframes ring{0%{transform:scale(.86);opacity:.8}100%{transform:scale(1.22);opacity:0}}
+  .load-title{margin:0;font-size:17px;font-weight:800;letter-spacing:-.02em}
+  .load-title .dots::after{content:"";animation:dots 1.4s steps(4,end) infinite}
+  @keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}100%{content:""}}
+  .load-sub{margin:9px 0 0;font-size:12px;color:var(--muted)}
+  .steps{list-style:none;margin:34px 0 0;padding:0;display:flex;flex-direction:column;gap:11px;min-height:76px}
+  .steps li{
+    display:flex;align-items:center;gap:9px;justify-content:center;
+    font-size:11.5px;color:#5F5970;transition:color .35s ease;
+  }
+  .steps li i{
+    width:5px;height:5px;border-radius:50%;background:#3A3548;transition:background .35s ease, box-shadow .35s ease;
+  }
+  .steps li.on{color:#D7D0E4}
+  .steps li.on i{background:var(--crimson);box-shadow:0 0 8px var(--crimson)}
+
+  /* ---------- result ---------- */
+  #screen-result{padding-bottom:0}
+  .res-head{margin-top:16px}
+  .res-eyebrow{display:flex;align-items:center;gap:8px;font-size:10.5px;font-weight:800;letter-spacing:.16em;color:#FF8FA3}
+  .res-eyebrow span{color:#6F6981;letter-spacing:.08em}
+  .res-title{
+    margin:12px 0 0;font-family:var(--serif);font-size:30px;line-height:1.35;font-weight:700;letter-spacing:-.03em;
+    background:linear-gradient(120deg,#FFFFFF 0%,#FFE6EC 38%,#C9A8FF 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .res-tag{margin:9px 0 0;font-size:13px;color:#FF9CB0;font-weight:600;letter-spacing:-.01em}
+  .res-second{margin:16px 0 0;font-size:11.5px;color:var(--muted)}
+  .res-second b{color:var(--ink-2);font-weight:700}
+
+  .panel{
+    margin-top:22px;border-radius:18px;border:1px solid var(--line);
+    background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+    padding:19px 17px 17px;
+  }
+  .panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+  .panel-head h3{margin:0;font-size:11px;font-weight:800;letter-spacing:.14em;color:#CFC8DC}
+  .panel-head span{font-size:10px;color:#6F6981}
+  .bar-row + .bar-row{margin-top:15px}
+  .bar-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .bar-name{font-size:12.5px;font-weight:700;color:var(--ink-2)}
+  .bar-name em{display:block;font-style:normal;font-weight:400;font-size:10px;color:#6F6981;margin-top:2px;letter-spacing:-.01em}
+  .bar-val{font-size:13px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+  .bar-val small{font-size:9px;font-weight:600;color:var(--muted);margin-left:1px}
+  .bar-track{height:7px;border-radius:99px;background:rgba(255,255,255,.07);margin-top:8px;overflow:hidden}
+  .bar-fill{
+    display:block;height:100%;width:0;border-radius:99px;
+    background:linear-gradient(90deg,#FF3B63,#B55BFF);
+    box-shadow:0 0 12px rgba(255,59,99,.5);
+    transition:width 1.05s cubic-bezier(.2,.8,.25,1);
+  }
+  .bar-row:nth-child(3) .bar-fill{background:linear-gradient(90deg,#FF5A78,#8B5CF6 78%,#5B8CFF)}
+  .bar-row:nth-child(4) .bar-fill{background:linear-gradient(90deg,#A855F7,#6366F1)}
+  .bar-row:nth-child(5) .bar-fill{background:linear-gradient(90deg,#FF3B63,#FF8A5B)}
+
+  .summary{margin:20px 0 0;position:relative;padding-left:15px;font-size:13.5px;line-height:1.9;color:#D6D0E2;letter-spacing:-.012em}
+  .summary::before{content:"";position:absolute;left:0;top:5px;bottom:5px;width:2px;border-radius:2px;background:linear-gradient(180deg,#FF3B63,rgba(139,92,246,.35))}
+  .shadow-line{margin:13px 0 0 15px;font-size:11.5px;line-height:1.6;color:#8B8598;letter-spacing:-.01em}
+  .shadow-line b{display:block;width:-moz-fit-content;width:fit-content;margin:0 0 6px;padding:2px 6px;border-radius:5px;font-size:9.5px;font-weight:800;letter-spacing:.06em;color:#E9C9A0;background:rgba(233,201,160,.10);border:1px solid rgba(233,201,160,.2)}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+  .chips span{
+    font-size:10.5px;font-weight:700;color:#E8B9C6;
+    padding:6px 10px;border-radius:99px;border:1px solid rgba(255,59,99,.24);background:rgba(255,59,99,.07);
+  }
+  .share-row{display:flex;gap:9px;margin-top:20px}
+  .ghost{
+    flex:1;height:44px;border-radius:12px;cursor:pointer;font-family:inherit;
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    font-size:12px;font-weight:700;color:var(--ink-2);
+    background:rgba(255,255,255,.045);border:1px solid var(--line);
+  }
+  .ghost:active{background:rgba(255,255,255,.09)}
+
+  /* ---------- paid teaser ---------- */
+  .paid{margin-top:30px;position:relative}
+  .paid-top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  .paid-top .lock{
+    width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:10px;
+    background:linear-gradient(140deg,rgba(233,201,160,.22),rgba(233,201,160,.06));
+    border:1px solid rgba(233,201,160,.32);color:var(--gold);
+  }
+  .paid-top h3{margin:0;font-size:11px;font-weight:800;letter-spacing:.14em;color:#E9C9A0}
+  .paid-top .tag{margin-left:auto;font-size:10px;color:#6F6981}
+  .paid-lead{margin:8px 0 0;font-size:12.5px;line-height:1.65;color:var(--muted)}
+  .paid-lead b{color:var(--ink-2);font-weight:700}
+
+  .lock-card{
+    position:relative;margin-top:11px;padding:15px 15px 17px;border-radius:15px;overflow:hidden;
+    border:1px solid rgba(255,255,255,.075);
+    background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+  }
+  .lock-card .lc-head{display:flex;align-items:center;gap:9px}
+  .lock-card .num{font-size:10px;font-weight:800;color:#9C7A55;letter-spacing:.06em}
+  .lock-card .lc-title{margin:0;font-size:13.5px;font-weight:700;color:#EDE7F2;letter-spacing:-.015em}
+  .blur-body{
+    margin:10px 0 0;font-size:12.5px;line-height:1.85;color:#D2CBDE;
+    filter:blur(4.4px);opacity:.82;user-select:none;pointer-events:none;
+  }
+  .lock-card .veil{
+    position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(180deg,rgba(11,11,16,0) 42%,rgba(11,11,16,.34) 76%,rgba(11,11,16,.72) 100%);
+  }
+  .lock-card .badge-mini{
+    position:absolute;right:11px;bottom:11px;z-index:2;
+    display:flex;align-items:center;gap:5px;font-size:9.5px;font-weight:700;color:#E9C9A0;
+    padding:4px 8px;border-radius:99px;background:rgba(233,201,160,.10);border:1px solid rgba(233,201,160,.26);
+    backdrop-filter:blur(2px);
+  }
+
+  .sticky-cta{
+    position:sticky;bottom:0;z-index:5;margin:28px -22px 0;
+    padding:48px 22px max(16px, env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,rgba(11,11,16,0) 0%,rgba(11,11,16,.55) 34%,rgba(11,11,16,.95) 68%,#0B0B10 100%);
+    -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 32%);
+    mask-image:linear-gradient(180deg,transparent 0,#000 32%);
+  }
+  .sticky-cta .cta{height:55px;font-size:15.5px}
+  .sticky-cta .under{margin:9px 0 0;text-align:center;font-size:10.5px;color:#6F6981;letter-spacing:-.005em}
+  .sticky-cta .under b{color:#B9B2C6;font-weight:700}
+
+  .foot{margin:2px 0 0;padding:10px 0 4px;text-align:center;font-size:10px;color:#5F5970;line-height:1.7}
+
+  /* ---------- modal / toast ---------- */
+  .modal{
+    position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;padding:24px;
+    background:rgba(5,5,9,.72);backdrop-filter:blur(6px);
+  }
+  .modal.open{display:flex;animation:fade .22s ease both}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .modal-card{
+    width:100%;max-width:340px;border-radius:20px;padding:24px 22px 20px;text-align:center;
+    border:1px solid rgba(255,255,255,.12);
+    background:linear-gradient(170deg,#1A1526,#100D16);
+    box-shadow:0 30px 80px -30px rgba(0,0,0,.9);
+    animation:pop .3s cubic-bezier(.2,.9,.3,1) both;
+  }
+  @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+  .modal-ico{
+    width:46px;height:46px;margin:0 auto 14px;border-radius:14px;display:grid;place-items:center;font-size:19px;
+    background:linear-gradient(150deg,rgba(255,59,99,.22),rgba(139,92,246,.18));
+    border:1px solid rgba(255,255,255,.12);
+  }
+  .modal-card h4{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-.02em}
+  .modal-card p{margin:10px 0 0;font-size:12.5px;line-height:1.75;color:var(--muted)}
+  .modal-card p b{color:var(--ink-2);font-weight:700}
+  .modal-card .m-cta{
+    width:100%;margin-top:20px;height:48px;border-radius:13px;border:0;cursor:pointer;font-family:inherit;
+    font-size:14px;font-weight:800;color:#fff;
+    background:linear-gradient(120deg,#FF3B63,#8B5CF6 140%);
+  }
+  .modal-card .m-note{margin:11px 0 0;font-size:10.5px;color:#6F6981}
+
+  .toast{
+    position:fixed;left:50%;bottom:34px;transform:translate(-50%,14px);
+    z-index:60;padding:11px 18px;border-radius:99px;
+    font-size:12px;font-weight:700;color:#fff;
+    background:rgba(28,24,38,.96);border:1px solid rgba(255,255,255,.14);
+    box-shadow:0 16px 40px -18px rgba(0,0,0,.9);
+    opacity:0;pointer-events:none;transition:all .3s ease;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  /* ---------- paid report (unlocked) ---------- */
+  .report{
+    margin-top:11px;padding:18px 16px 16px;border-radius:16px;
+    border:1px solid rgba(233,201,160,.22);
+    background:linear-gradient(180deg,rgba(233,201,160,.075),rgba(255,255,255,.018));
+  }
+  .report .rc-head{display:flex;align-items:flex-start;gap:9px}
+  .report .num{font-size:10px;font-weight:800;color:#C79A66;letter-spacing:.06em;padding-top:3px}
+  .report .lc-title{flex:1}
+  .rc-lead{margin:12px 0 0;font-size:13.5px;line-height:1.8;font-weight:700;color:#F5E8D6;letter-spacing:-.012em}
+  .rc-p{margin:11px 0 0;font-size:12.8px;line-height:1.95;color:#D8D2E2;letter-spacing:-.01em}
+  .rc-tip{margin-top:15px;padding:13px 13px 12px;border-radius:12px;background:rgba(233,201,160,.08);border:1px solid rgba(233,201,160,.18)}
+  .rc-tip b{display:block;font-size:9.5px;font-weight:800;letter-spacing:.1em;color:#E9C9A0;margin-bottom:6px}
+  .rc-tip p{margin:0;font-size:12.3px;line-height:1.85;color:#E7DFD2;letter-spacing:-.01em}
+  .paid-foot{margin-top:22px;padding:14px 15px;border-radius:13px;border:1px dashed rgba(255,255,255,.14);background:rgba(255,255,255,.03)}
+  .paid-foot p{margin:0;font-size:11.5px;line-height:1.7;color:var(--muted)}
+  .paid-foot b{color:var(--ink-2)}
+  .lock.open{background:linear-gradient(140deg,rgba(120,220,160,.22),rgba(120,220,160,.06));border-color:rgba(120,220,160,.35);color:#8FE0B0}
+
+  /* ---------- type picker (paid, no saved type) ---------- */
+  .pick-list{margin-top:22px;display:flex;flex-direction:column;gap:9px}
+  .pick{
+    width:100%;text-align:left;cursor:pointer;font-family:inherit;
+    display:flex;align-items:center;gap:12px;padding:14px 15px;border-radius:14px;
+    border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));
+    color:var(--ink);transition:border-color .18s ease, background .18s ease, transform .18s ease;
+  }
+  .pick:active{transform:scale(.99)}
+  .pick .pk-i{flex:0 0 auto;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:800;color:#C79A66;border:1px solid rgba(233,201,160,.3);background:rgba(233,201,160,.08)}
+  .pick .pk-t{flex:1;min-width:0}
+  .pick .pk-t b{display:block;font-size:14px;font-weight:700;letter-spacing:-.015em}
+  .pick .pk-t span{display:block;margin-top:3px;font-size:11px;color:var(--muted);letter-spacing:-.01em}
+  .pick .pk-ar{margin-left:auto;color:#6F6981;font-size:15px}
+  .pick-foot{margin-top:20px;padding-bottom:10px}
+  .pick-note{margin:14px 0 0;font-size:11px;line-height:1.7;color:#6F6981}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  }
+
+  /* 짧은 화면(iPhone SE 등): 첫 화면에서 시작 버튼이 스크롤 없이 보이도록 압축 */
+  @media (max-height: 740px){
+    .app{padding-top:14px}
+    .hero{margin-top:14px}
+    .hero h1{font-size:28px;line-height:1.34}
+    .hero p{margin-top:12px;font-size:13px;line-height:1.65}
+    .facts{margin-top:16px;padding:11px 4px}
+    .preview{display:none}
+    .disclaimer{margin-top:12px;font-size:9.5px}
+    .social{margin-top:12px}
+    .q-body{padding-bottom:36px}
+    .q-text{font-size:21px}
+    .option{min-height:56px;padding:13px 14px;font-size:13.5px}
+  }
+</style>
+</head>
+<body>
+
+<main class="app">
+  <header class="top">
+    <div class="brand"><span class="mark" aria-hidden="true"></span>호기심연구소</div>
+    <div class="top-tag">DARK MIND</div>
+  </header>
+
+  <!-- ============ INTRO ============ -->
+  <section class="screen is-active" id="screen-intro" aria-label="테스트 소개">
+    <div class="badge"><i aria-hidden="true"></i>무료 심리 테스트 · 8문항</div>
+    <div class="hero">
+      <h1>남들 앞에선 웃지만,<br><span class="dim">진짜 당신은</span><br><span class="hl">어떤 얼굴인가요?</span></h1>
+      <p>8개의 질문이 당신이 숨겨온 본성과 그림자를 읽어냅니다.<br>누구에게도 말하지 않은 <b>그 얼굴</b>까지.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><strong>8</strong><span>질문</span></div>
+      <div class="fact"><strong>1분</strong><span>소요 시간</span></div>
+      <div class="fact"><strong>무료</strong><span>결과 확인</span></div>
+    </div>
+
+    <div class="preview" aria-hidden="true">
+      <div class="pv-head"><b>결과에서 확인하는 것</b><span>미리보기</span></div>
+      <div class="pv-row"><em>냉철한 통제력</em><i style="--w:74%"></i></div>
+      <div class="pv-row"><em>이면의 야망</em><i style="--w:58%"></i></div>
+      <div class="pv-row"><em>감정 차폐율</em><i style="--w:81%"></i></div>
+      <div class="pv-row"><em>직관적 통찰</em><i style="--w:66%"></i></div>
+      <p class="pv-foot">8가지 숨은 본성 중, 당신의 유형을 찾아냅니다</p>
+    </div>
+    <div class="spacer"></div>
+    <button class="cta" id="start-btn" type="button">테스트 시작하기</button>
+    <div class="social">
+      <div class="avatars" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <!-- 시안용 자리표시자: 오픈 전 실제 참여자 수로 교체하거나 문구를 삭제할 것 -->
+      <p>지금까지 <b>128,472명</b>이 마주했어요</p>
+    </div>
+    <p class="disclaimer">재미로 보는 심리 콘텐츠이며, 의학적 진단이 아닙니다.<br>결과는 저장되지 않으며 어떤 개인정보도 수집하지 않습니다.</p>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section class="screen" id="screen-quiz" aria-label="질문">
+    <div class="quiz-top">
+      <button class="back" id="back-btn" type="button" aria-label="이전 질문">‹</button>
+      <div class="track"><i id="q-fill"></i></div>
+      <div class="counter" id="q-count">01/08</div>
+    </div>
+    <div class="q-body">
+      <div class="q-block" id="q-block">
+        <div class="q-cat" id="q-cat">Q1 · 관계</div>
+        <h2 class="q-text" id="q-text" aria-live="polite"></h2>
+      </div>
+      <ul class="options" id="q-options"></ul>
+      <p class="q-hint">정답은 없습니다. 가장 먼저 떠오르는 쪽을 고르세요.</p>
+    </div>
+    <div class="q-dots" id="q-dots" aria-hidden="true"></div>
+  </section>
+
+  <!-- ============ LOADING ============ -->
+  <section class="screen" id="screen-loading" aria-label="분석 중">
+    <div class="orb" aria-hidden="true"><span class="ring"></span><span class="eye">◐</span></div>
+    <p class="load-title">무의식 패턴 분석 중<span class="dots"></span></p>
+    <p class="load-sub">당신이 고른 8개의 선택을 읽고 있어요</p>
+    <ul class="steps" id="load-steps">
+      <li class="on"><i></i>응답 패턴 대조</li>
+      <li><i></i>그림자 지수 계산</li>
+      <li><i></i>숨은 본성 유형 매칭</li>
+    </ul>
+  </section>
+
+  <!-- ============ PAID (결제 완료 · 유형 선택) ============ -->
+  <section class="screen" id="screen-paid" aria-label="심층 리포트 열람">
+    <div class="res-head">
+      <div class="res-eyebrow">DEEP REPORT <span>· 결제 완료</span></div>
+      <h2 class="res-title">내 심층 리포트 열기</h2>
+      <p class="res-tag">3개 섹션이 잠금 해제되어 있습니다</p>
+      <p class="res-second">보고 싶은 유형을 고르면 바로 열립니다. 테스트를 다시 해서 내 유형을 찾아도 됩니다.</p>
+    </div>
+    <div class="pick-list" id="pick-list"></div>
+    <div class="pick-foot">
+      <button class="cta" id="paid-test-btn" type="button">테스트로 내 유형 찾기</button>
+      <p class="pick-note">8개 유형 모두 같은 3개 섹션으로 구성되어 있습니다.<br>내 유형을 모르면 테스트(1분)를 먼저 해보세요.</p>
+    </div>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section class="screen" id="screen-result" aria-label="결과">
+    <div class="res-head">
+      <div class="res-eyebrow" id="res-eyebrow">TYPE 01 <span>· 무료 결과</span></div>
+      <h2 class="res-title" id="res-title">—</h2>
+      <p class="res-tag" id="res-tag">—</p>
+      <p class="res-second" id="res-second"></p>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h3>다크 심리 지수</h3>
+        <span>100점 기준</span>
+      </div>
+      <div id="bars"></div>
+    </div>
+
+    <p class="summary" id="res-summary">—</p>
+    <p class="shadow-line" id="res-shadow"></p>
+    <div class="chips" id="res-chips"></div>
+
+    <div class="share-row">
+      <button class="ghost" id="copy-btn" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M10.5 13.5a4.6 4.6 0 0 0 6.5 0l2.4-2.4A4.6 4.6 0 0 0 12.9 4.6l-1.2 1.2"/><path d="M13.5 10.5a4.6 4.6 0 0 0-6.5 0l-2.4 2.4a4.6 4.6 0 0 0 6.5 6.5l1.2-1.2"/></svg>결과 링크 복사</button>
+      <button class="ghost" id="retry-btn" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.2 4.5v4.8h4.8"/></svg>다시 테스트</button>
+    </div>
+
+    <div class="paid" id="paid-block">
+      <div class="paid-top">
+        <span class="lock" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="10" width="16" height="11" rx="2.6"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg></span>
+        <h3>심층 리포트</h3>
+        <span class="tag">잠금</span>
+      </div>
+      <p class="paid-lead"><b>당신의 무의식 심층 리포트</b>가 준비되어 있습니다. 무료 결과에는 담기지 않은 3개 섹션이에요.</p>
+
+      <article class="lock-card">
+        <div class="lc-head"><span class="num">01</span><h4 class="lc-title">남들이 눈치채지 못하는 내 진짜 약점</h4></div>
+        <p class="blur-body">당신이 "괜찮다"고 말할 때, 사실은 이미 세 번쯤 참고 있는 것입니다. 이 유형이 무너지는 건 큰 사건이 아니라, 아무도 알아주지 않는 작은 순간이 쌓일 때입니다. 마지막으로 마음이 꺾였던 순간의 공통점과, 그 전에 스스로를 세우는 방법.</p>
+        <div class="veil"></div>
+        <span class="badge-mini"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.6"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>잠금</span>
+      </article>
+
+      <article class="lock-card">
+        <div class="lc-head"><span class="num">02</span><h4 class="lc-title">연인·직장에서 나도 모르게 쓰는 심리 패턴</h4></div>
+        <p class="blur-body">가까운 사람에게만 유독 설명이 길어지는 습관, 침묵으로 이기는 방식, 애정을 확인하는 대신 시험해보는 태도. 무의식에서 반복되는 4가지 패턴과 그것이 상대에게 어떻게 도착하는지, 그리고 한 번에 끊는 문장.</p>
+        <div class="veil"></div>
+        <span class="badge-mini"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.6"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>잠금</span>
+      </article>
+
+      <article class="lock-card">
+        <div class="lc-head"><span class="num">03</span><h4 class="lc-title">나와 상극인 인간 유형과 대처법</h4></div>
+        <p class="blur-body">당신과 정반대의 축에 서 있는 유형이 있습니다. 그 사람과 마주치면 3분 안에 기운이 빠지죠. 이 유형에게 통하는 한 문장, 절대 하지 말아야 할 행동, 그리고 거리를 두어야 하는 신호 3가지.</p>
+        <div class="veil"></div>
+        <span class="badge-mini"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.6"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>잠금</span>
+      </article>
+
+      <div class="sticky-cta">
+        <button class="cta" id="buy-btn" type="button">2,900원으로 전체 리포트 보기</button>
+        <p class="under"><b>3개 섹션 · 약 2,400자</b> · 결제 후 바로 열람</p>
+      </div>
+    </div>
+
+    <p class="foot">© 호기심연구소 · 재미로 보는 심리 콘텐츠입니다.</p>
+  </section>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-card">
+    <div class="modal-ico" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#FFC2CE" stroke-width="1.7" stroke-linecap="round"><rect x="2.4" y="5.2" width="19.2" height="13.6" rx="3"/><path d="M2.4 10h19.2"/><path d="M6.4 15h3.2"/></svg></div>
+    <h4 id="modal-title">래피드 결제 페이지 연결 예정</h4>
+    <p>지금 보고 계신 화면은 <b>시안</b>입니다.<br>정식 오픈 시 2,900원 결제 페이지로 연결됩니다.</p>
+    <button class="m-cta" id="modal-close" type="button">확인</button>
+    <p class="m-note">결제·환불 안내는 오픈 시 결제 페이지에서 제공됩니다.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var TOTAL = 8;
+
+  /* ?paid=1 : 래피드 결제 완료 후 들어오는 콘텐츠 링크 */
+  var PAID = /[?&]paid=1(&|$)/.test(location.search);
+  /* 래피드 상품 URL — 상품 생성 후 이 값을 채우면 CTA가 결제 페이지로 이동한다 */
+  var CHECKOUT_URL = "";
+  var LS_KEY = "dmt_last_type";
+
+  /* ---------- 유형 데이터 ---------- */
+  var TYPES = [
+    { id:"strategist", name:"얼음 가면의 전략가", tagline:"감정은 접고, 판은 읽습니다",
+      summary:"당신은 웃는 얼굴 뒤에서 이미 계산을 끝내둡니다. 감정이 앞서는 순간을 경계하고, 어떤 자리에서도 먼저 흔들리지 않으려 하죠. 그 침착함이 가까운 사람조차 당신을 읽지 못하게 만듭니다.",
+      shadow:"가면이 너무 잘 맞아, 이제 벗는 법을 잊었을 때",
+      keywords:["침착","계산","절제"], sig:{c:9,a:7,s:9,i:6}, key:[0,2,0,3,1,2,0,0] },
+    { id:"observer", name:"조용한 관찰자", tagline:"말하지 않아도, 다 보고 있습니다",
+      summary:"당신은 대화의 절반을 말하지 않고 기억합니다. 표정, 말투, 누가 누구를 보는지까지 조용히 저장해 두죠. 사람들은 당신이 편하다고 말하지만, 정작 당신의 속은 아무도 모릅니다.",
+      shadow:"너무 오래 지켜보다, 하고 싶은 말을 잃어버릴 때",
+      keywords:["관찰","기억","경계"], sig:{c:5,a:3,s:8,i:9}, key:[1,1,1,1,3,0,2,1] },
+    { id:"orchestrator", name:"그림자 조율자", tagline:"판을 짜고, 사람을 놓습니다",
+      summary:"당신은 나서지 않으면서도 자리의 방향을 바꿉니다. 누가 무엇을 원하는지 읽고, 그 욕망이 만나는 지점을 조용히 설계하죠. 회의가 끝난 뒤 판은 이미 당신 쪽으로 기울어 있습니다.",
+      shadow:"모두를 움직이느라 정작 내가 원하는 것을 잊을 때",
+      keywords:["조율","설계","영향력"], sig:{c:8,a:8,s:6,i:7}, key:[2,0,1,0,0,1,3,3] },
+    { id:"charmer", name:"매혹의 연출가", tagline:"분위기는 내가 만듭니다",
+      summary:"당신은 방에 들어서는 순간 공기의 온도를 바꿉니다. 상대가 듣고 싶은 말을 본능적으로 알고, 그 말을 아끼지 않죠. 사람들은 특별해진 기분을 느끼지만, 그 연출의 진심은 당신만 압니다.",
+      shadow:"모두에게 좋은 사람이 되려다, 진짜가 되지 못할 때",
+      keywords:["매혹","순간","연출"], sig:{c:7,a:6,s:4,i:8}, key:[2,0,2,0,2,1,1,0] },
+    { id:"flame", name:"불꽃의 승부사", tagline:"지면, 잠이 안 옵니다",
+      summary:"당신은 안전한 선택보다 이기는 선택을 고릅니다. 계산이 서지 않아도 일단 뛰어들고, 그 안에서 길을 만드는 쪽이죠. 그 추진력은 사람을 끌어당기지만, 뒤처리는 늘 누군가의 몫이 됩니다.",
+      shadow:"이기고 나서야, 왜 이기고 싶었는지 모를 때",
+      keywords:["추진","승부","열기"], sig:{c:6,a:10,s:3,i:5}, key:[3,3,3,2,1,3,1,3] },
+    { id:"guardian", name:"유리 성벽의 수호자", tagline:"상처는 안쪽으로만 둡니다",
+      summary:"당신은 다정하지만, 마음의 문은 생각보다 두껍습니다. 상처를 보이면 약해 보일까 봐 웃어넘기고, '괜찮다'는 말로 대화를 끝내죠. 그 벽은 당신을 지켜 왔지만, 동시에 가장 외롭게 만듭니다.",
+      shadow:"'괜찮아'가 유일한 대답이 되어갈 때",
+      keywords:["보호","인내","거리"], sig:{c:6,a:4,s:10,i:5}, key:[0,1,0,3,2,0,2,2] },
+    { id:"navigator", name:"심연의 항해자", tagline:"나를 가장 깊이 아는 건, 나뿐",
+      summary:"당신은 사람들 사이에 있으면서도 늘 한 겹 안쪽에 있습니다. 남들이 지나치는 감정의 결을 오래 들여다보고, 그 깊이에서만 보이는 것을 봅니다. 그래서 사람을 이해하지만, 동시에 외로워집니다.",
+      shadow:"깊이 들어간 곳에서, 돌아오는 길을 잊을 때",
+      keywords:["깊이","직관","고독"], sig:{c:4,a:5,s:7,i:10}, key:[1,3,3,2,3,3,3,1] },
+    { id:"architect", name:"미로의 설계자", tagline:"모든 경우의 수를 미리 삽니다",
+      summary:"당신은 시작 전에 이미 다섯 가지 결말을 그려봅니다. 즉흥적인 사람을 답답해하고, 계획이 틀어지면 누구보다 먼저 수습하죠. 그 치밀함이 당신을 지켜왔지만, 좋은 순간은 늘 계산 밖에서 왔습니다.",
+      shadow:"완벽한 계획이, 아무것도 시작하지 못하게 막을 때",
+      keywords:["계획","치밀","통제"], sig:{c:10,a:9,s:7,i:6}, key:[3,2,2,1,0,2,0,2] }
+  ];
+
+  /* ---------- 심층 리포트 (유료 · 유형별 3섹션) ---------- */
+  var REPORTS = {
+    strategist:{
+      weak:{
+        lead:"당신이 ‘괜찮다’고 말할 때, 사실은 이미 세 번쯤 참고 있는 것입니다.",
+        body:[
+          "당신의 균열은 큰 사건에서 생기지 않습니다. 약속이 가볍게 취소되고, 당신이 정리한 판을 누군가 당연하게 가져가고, 웃으며 넘긴 말이 밤에 혼자 되감길 때 생깁니다. 그때 당신은 감정을 ‘정리’했다고 생각하지만, 실제로 한 일은 보관입니다. 접어둔 감정은 사라지지 않고, 다음 판단의 색을 조용히 바꿉니다.",
+          "그래서 주변은 당신을 무던한 사람으로 기억합니다. 화를 내지 않는 사람이 화가 났다는 걸 알려면 말이 아니라 몸을 봐야 하는데, 아무도 거기까지 보지 않습니다. 당신이 지쳤다는 신호를 아무도 읽지 못하는 이유입니다.",
+          "위험 신호는 세 가지입니다. 잠들기 전 같은 장면을 세 번 이상 되감는다. 상대의 말이 끝나기 전에 이미 답을 정해둔다. 그리고 ‘어차피 말해도 달라지지 않는다’는 생각이 하루에 두 번 이상 든다. 이 셋이 겹치면 당신은 이미 관계를 포기하고 혼자 감당하는 쪽을 고른 상태입니다."
+        ],
+        tip:{label:"바로 써먹는 처방", text:"하루 한 번, 지금 기분을 형용사 하나로 적어보세요. 이유는 쓰지 않아도 됩니다. ‘서운함’, ‘무력함’ 같은 단어 한 개가 쌓이면 감정을 느끼는 시점이 조금씩 앞당겨집니다. 그 하루치 기록이, 다음에 ‘괜찮다’고 말하기 전에 3초를 벌어줍니다."}
+      },
+      pattern:{
+        lead:"당신의 관계는 ‘설명’과 ‘침묵’이라는 두 개의 손잡이로 움직입니다.",
+        body:[
+          "가까운 사람에게만 유독 설명이 길어집니다. 상대를 설득하려는 게 아니라, 내 판단이 틀리지 않았다는 걸 확인받고 싶어서입니다. 그런데 상대에게 도착하는 것은 논리이고, 남는 것은 ‘나는 변명을 들었다’는 감정입니다. 이기려는 대화에서 이기면, 관계에서는 조금씩 집니다.",
+          "두 번째는 침묵으로 이기는 방식입니다. 화가 나면 말수를 줄이고, 상대가 먼저 알아차리길 기다립니다. 세 번째는 애정을 확인하는 대신 시험하는 태도입니다. 답장 속도, 약속을 지키는지, 말하지 않아도 알아주는지. 상대가 통과해도 안심은 오래가지 않습니다. 기준을 만든 사람이 당신이기 때문입니다.",
+          "직장에서는 문제를 ‘해결’로 덮는 습관이 나옵니다. 감정은 접고 대안을 내놓죠. 능력은 인정받지만 동료들은 당신에게 힘든 이야기를 꺼내지 않습니다. 당신이 이미 정답을 갖고 있을 거라고 생각하니까요."
+        ],
+        tip:{label:"한 번에 끊는 문장", text:"“내가 지금 원하는 건 정답이 아니라, 네 편이라는 느낌이야.” 이 문장은 이기려는 대화를 관계의 대화로 바꾸는 스위치입니다. 직장에서는 결론을 말하기 전에 ‘내가 이걸 왜 원하는지’ 한 줄을 먼저 붙여보세요. 같은 결정이 훨씬 덜 차갑게 도착합니다."}
+      },
+      rival:{
+        lead:"당신과 정반대 축에 서 있는 유형은 ‘불꽃의 승부사’입니다.",
+        body:[
+          "이들은 생각보다 속도가 먼저입니다. 계산이 서기 전에 뛰어들고, 그 자리에서 감정을 그대로 꺼냅니다. 당신이 3분을 들여 세운 판을 30초에 뒤집어 놓죠. 마주치면 당신의 가장 비싼 자원인 차분함이 먼저 소모됩니다.",
+          "통하는 한 문장은 “속도는 네가, 마무리는 내가 하자”입니다. 승부를 걸지 않고 역할을 나누면 그들의 추진력이 당신의 판 위에 얹힙니다. 반대로 절대 하지 말아야 할 것은 즉석에서 논리로 정면 반박하는 일입니다. 그 판은 그들이 가장 잘하는 판이고, 당신은 이기고도 지친 채로 남습니다.",
+          "거리를 두어야 하는 신호는 세 가지입니다. 말이 끝나기 전에 결론부터 말한다. 당신의 경계를 ‘분위기’라는 말로 넘어온다. 사과 대신 다음 제안으로 넘어간다. 이 셋이 반복되면 관계의 문제가 아니라 구조의 문제입니다."
+        ],
+        tip:{label:"관계를 지키는 한 줄", text:"“지금은 같이 풀고 싶어. 이기는 건 나중에 하자.” 승부를 미루는 말이 아니라, 판을 바꾸는 말입니다. 이 유형은 정면으로 맞설 때보다, 목적을 함께 확인할 때 훨씬 빨리 당신 편이 됩니다."}
+      }
+    },
+    observer:{
+      weak:{
+        lead:"당신이 남들보다 많이 보는 만큼, 실망도 정확하게 옵니다.",
+        body:[
+          "당신은 대화의 절반을 말하지 않고 기억합니다. 표정, 말투, 누가 누구를 봤는지까지. 그 관찰은 대개 정확합니다. 문제는 정확한 관찰이 오래 쌓이면 ‘판단’으로 굳는다는 것. 어느 순간부터 당신은 사람을 보는 게 아니라, 이미 결론 내린 사람을 확인하게 됩니다.",
+          "그리고 가장 자주 상처하는 사람은 당신 자신입니다. 말할 타이밍을 놓친 뒤, 왜 그때 말하지 못했는지 혼자 되감습니다. 상대는 아무 일도 없었는데, 당신 안에서는 이미 여러 번의 대화가 끝난 상태입니다.",
+          "위험 신호는 세 가지입니다. ‘저 사람은 원래 그래’라는 문장이 자주 떠오른다. 기억이 증거처럼 정리되어 있다. 말하지 않은 것들이 쌓여 대화를 피하게 된다. 이때 필요한 건 더 많은 관찰이 아니라, 관찰을 밖으로 꺼내는 일입니다."
+        ],
+        tip:{label:"바로 써먹는 처방", text:"관찰을 한 문장으로 말해보세요. 판단이 아니라 사실로요. “요즘 네 말수가 줄었더라”처럼요. 당신이 본 것을 상대가 알게 되는 순간, 그 기억은 무기가 아니라 대화가 됩니다."}
+      },
+      pattern:{
+        lead:"당신은 기억을 무기로 쓰지 않으려 하지만, 필요할 때 꺼내는 습관이 있습니다.",
+        body:[
+          "상대가 언제 무엇을 말했는지 정확히 기억해 두었다가, 결정적인 순간에 꺼냅니다. 당신에게는 ‘나는 이만큼 봤다’는 증명이지만, 상대에게는 심판받는 느낌으로 도착합니다. 대화가 아니라 기록 대조가 되죠.",
+          "연애에서는 기다리는 쪽을 택합니다. 먼저 말하지 않고, 상대가 알아차리길 바랍니다. 알아차리지 못하면 서운함이 쌓이고, 그 서운함을 한 번에 쏟아냅니다. 상대는 갑작스럽다고 느끼지만, 당신에게는 오래 준비된 말입니다.",
+          "직장에서는 회의에서 말을 아낍니다. 결정이 끝난 뒤에야 더 나은 안을 떠올리고 혼자 아쉬워하죠. 당신의 통찰은 대개 맞습니다. 다만 그 통찰이 회의실 밖으로 나오지 못하면, 아무도 그것을 알 수 없습니다."
+        ],
+        tip:{label:"한 번에 끊는 문장", text:"“지금 말 안 하면 나중에 너를 탓하게 될 것 같아서 말할게.” 이 문장은 기억을 쌓아두는 대신 그 자리에서 꺼내는 연습입니다. 완벽하게 정리되지 않아도 괜찮습니다. 당신의 문장은 이미 충분히 정확합니다."}
+      },
+      rival:{
+        lead:"당신과 상극인 유형은 ‘매혹의 연출가’입니다.",
+        body:[
+          "이들은 관찰보다 말이 먼저 나갑니다. 분위기로 사람을 움직이고, 그 자리에서 온도를 바꿉니다. 당신이 조용히 읽는 동안, 그들은 이미 방의 방향을 돌려놓습니다. 그래서 함께 있으면 내가 본 것이 과연 맞는지 흔들립니다.",
+          "통하는 한 문장은 “네가 본 걸 나한테도 말해줘”입니다. 그들의 직감을 인정하면서 내 관찰을 나란히 놓는 방식이죠. 절대 하지 말아야 할 것은 그들의 연출을 ‘가식’이라고 규정하는 일입니다. 그 말은 정확할 수 있지만, 관계를 회복시키지는 못합니다.",
+          "거리를 두어야 하는 신호는 세 가지입니다. 말과 표정이 자주 어긋난다. 다른 사람의 사적인 이야기가 화제로 쓰인다. 대화가 끝나고 ‘관찰당했다’는 느낌이 남는다. 이 셋이 반복되면 친밀함이 아니라 정보 교환이 되고 있는 것입니다."
+        ],
+        tip:{label:"관계를 지키는 한 줄", text:"“지금 그 말, 진심이야?” 그들의 연출을 끊는 대신 진심을 물어보세요. 이 유형은 진심을 물으면 대개 한 겹 벗고 대답합니다. 그때가 당신이 가장 편하게 그 사람을 볼 수 있는 순간입니다."}
+      }
+    },
+    orchestrator:{
+      weak:{
+        lead:"당신은 모두를 움직이지만, 정작 자기 몫을 계산에서 빼놓습니다.",
+        body:[
+          "누가 무엇을 원하는지 읽고, 그 욕망이 만나는 지점을 설계합니다. 회의가 끝난 뒤 판은 이미 당신 쪽으로 기울어 있죠. 그런데 정작 ‘내가 원하는 것’을 물으면 한 박자 늦게 답합니다. 오래 해온 일이라, 자기 욕망을 확인하는 근육이 약해진 겁니다.",
+          "당신의 약점은 무능이 아니라 과잉 책임입니다. ‘내가 안 하면 굴러가지 않는다’는 확신이 다른 사람이 자라날 자리를 빼앗습니다. 결국 당신은 점점 더 많은 것을 들고, 점점 더 적게 받습니다.",
+          "위험 신호는 세 가지입니다. 내가 원하는 게 뭔지 물으면 대답이 늦다. 모든 관계에서 중간에 서 있다. 누군가 나를 위해 무언가 해준 마지막 순간이 기억나지 않는다. 이 셋이 겹치면 당신은 조율자가 아니라, 없으면 안 되는 사람이 된 것입니다."
+        ],
+        tip:{label:"바로 써먹는 처방", text:"판을 짜기 전에 내 몫을 먼저 적으세요. ‘이번에는 내가 이것을 가져간다’ 한 줄이면 됩니다. 양보가 아니라 설계입니다. 당신이 자기 몫을 넣은 판은 오래 갑니다."}
+      },
+      pattern:{
+        lead:"당신의 관계 방식은 ‘선택지 설계’입니다.",
+        body:[
+          "원하는 것을 직접 말하지 않고, 상대가 스스로 고르게 만듭니다. 그러면 부담도 책임도 상대에게 남습니다. 당신에게는 배려이고, 상대가 나중에 알아차리면 조종으로 기억됩니다. 같은 행동이 시점에 따라 완전히 다르게 읽히는 겁니다.",
+          "정보를 모으고, 사람을 배치하고, 칭찬으로 방향을 잡습니다. 이 능력은 대개 선한 의도에서 나옵니다. 다만 상대가 그 설계를 느끼는 순간, 신뢰는 한 번에 무너집니다.",
+          "연애에서는 상대가 나를 얼마나 원하는지 먼저 확인하려 합니다. 직장에서는 ‘내가 없으면 안 된다’는 감각이 편안함이자 함정입니다. 그 감각이 강해질수록 당신은 혼자 남습니다."
+        ],
+        tip:{label:"한 번에 끊는 문장", text:"“내가 원하는 건 이거야. 네 생각은 어때?” 이 한 문장이 설계를 대화로 바꿉니다. 상대가 고르게 만드는 대신, 당신이 먼저 선택지를 내놓는 겁니다. 조종으로 기억될 일이 크게 줄어듭니다."}
+      },
+      rival:{
+        lead:"당신과 상극인 유형은 ‘유리 성벽의 수호자’입니다.",
+        body:[
+          "이들은 당신의 가장 강한 무기 앞에서 움직이지 않습니다. 읽으려 해도 읽히지 않고, 움직이려 해도 ‘괜찮아’로 닫힙니다. 당신이 가진 정보와 배려가 모두 표면에서 튕겨 나가죠. 그래서 긴 대화를 하고도 아무것도 얻지 못한 기분이 듭니다.",
+          "통하는 한 문장은 “괜찮다는 말, 나는 안 믿어. 조금만 더 말해줘”입니다. 설계를 내려놓고 한 번 더 물을 때, 그 벽은 처음으로 조금 열립니다. 절대 하지 말아야 할 것은 주변에서 그 사람의 이야기를 캐내는 일입니다. 한 번 들키면 다시는 열리지 않는 벽이 됩니다.",
+          "거리를 두어야 하는 신호는 세 가지입니다. 대화가 늘 표면에서 끝난다. 내가 준 것을 돌려주지 않는다. ‘왜’를 물으면 화제를 바꾼다. 이 셋이 반복되면 당신이 아무리 잘 설계해도 그 판은 열리지 않습니다."
+        ],
+        tip:{label:"관계를 지키는 한 줄", text:"“네가 편할 때 말해줘. 나는 기다릴게.” 이 유형은 재촉할수록 닫히고, 기다려줄수록 먼저 엽니다. 당신에게는 이기는 법을 포기하는 것처럼 느껴질 수 있지만, 실제로는 가장 빠른 길입니다."}
+      }
+    },
+    charmer:{
+      weak:{
+        lead:"사람들이 좋아하는 게 나인지, 내가 만든 분위기인지 확신이 없을 때가 있습니다.",
+        body:[
+          "당신은 방에 들어서는 순간 공기의 온도를 바꿉니다. 상대가 듣고 싶은 말을 본능적으로 알고, 아끼지 않죠. 그런데 그 능력이 오래 반복되면, 당신 자신도 어디까지가 진심인지 헷갈리기 시작합니다.",
+          "혼자 있는 시간이 유난히 공허하게 느껴지는 이유입니다. 사람들 사이에서 채운 온도가 혼자 되면 빠르게 빠져나가죠. 그리고 가까운 사람에게만 오히려 무뚝뚝해집니다. 연출할 필요가 없는 관계에서, 연출 없이 말하는 법을 잊었기 때문입니다.",
+          "위험 신호는 세 가지입니다. 대화가 끝나고 ‘오늘도 연기했다’는 느낌이 남는다. 진심을 말할 타이밍을 계속 미룬다. 칭찬을 받아도 오래 기분이 좋지 않다. 이 셋이 겹치면 당신은 사랑받고 있지만, 이해받고 있지는 않은 것입니다."
+        ],
+        tip:{label:"바로 써먹는 처방", text:"하루 한 번, 연출 없이 한 문장을 말해보세요. “사실 나는 지금 좀 재미없어.” 상대가 실망할까 봐 미루게 되지만, 이 문장 뒤에 관계가 끊긴 적은 거의 없습니다. 오히려 그때부터 진짜 대화가 시작됩니다."}
+      },
+      pattern:{
+        lead:"당신은 갈등을 웃음으로 넘기는 데 탁월합니다.",
+        body:[
+          "상대가 듣고 싶은 말을 먼저 하고, 어색한 순간엔 농담을 던집니다. 덕분에 자리는 편안해지지만, 해결되지 않은 문제는 그대로 남습니다. 웃음은 문제를 지우지 않고, 잠시 덮을 뿐입니다.",
+          "애정을 확인하고 싶을 때도 직접 묻지 않습니다. 대신 시험합니다. 답장 속도, 내 농담에 웃는지, 다른 사람 앞에서 나를 어떻게 대하는지. 상대가 통과해도 불안은 남습니다. 기준이 계속 움직이기 때문입니다.",
+          "직장에서는 분위기 메이커를 자처하다 실무 몫이 밀립니다. 사람들은 당신이 그 역할을 좋아한다고 생각하고, 당신은 그 기대를 깨는 게 두렵습니다."
+        ],
+        tip:{label:"한 번에 끊는 문장", text:"“지금은 웃기고 싶은 게 아니라 솔직하고 싶어.” 이 문장 하나면 분위기는 잠깐 가라앉지만, 대화는 진짜로 시작됩니다. 당신의 매력은 그 뒤에도 그대로 남습니다."}
+      },
+      rival:{
+        lead:"당신과 상극인 유형은 ‘얼음 가면의 전략가’입니다.",
+        body:[
+          "이들은 분위기에 반응하지 않습니다. 당신이 온도를 올려도 계산으로 받아치고, 농담에도 논리로 답합니다. 당신의 가장 편한 무기가 통하지 않는 상대죠. 그래서 함께 있으면 이상하게 긴장합니다.",
+          "통하는 한 문장은 “이 얘기, 그냥 사람으로 해보고 싶어”입니다. 연출을 내려놓고 사람 대 사람으로 말을 걸면, 그들은 의외로 다정하게 반응합니다. 절대 하지 말아야 할 것은 웃음으로 논리를 피하는 일입니다. 그들은 그걸 회피로 읽고 신뢰를 접습니다.",
+          "거리를 두어야 하는 신호는 세 가지입니다. 내 농담에만 반응하고 내 이야기에는 반응이 없다. 대화가 늘 정보 교환으로 끝난다. 내 감정을 ‘변수’라고 부른다. 이 셋이 반복되면 당신은 그 사람의 판에서 소모품이 됩니다."
+        ],
+        tip:{label:"관계를 지키는 한 줄", text:"“나 지금 웃고 있지만, 사실 좀 서운했어.” 감정을 정확한 단어로 말하는 연습입니다. 이 유형은 감정을 말로 정리해줄 때 가장 크게 움직입니다. 연출보다 그 한 문장이 오래 남습니다."}
+      }
+    },
+    flame:{
+      weak:{
+        lead:"당신의 가장 큰 적은 지는 것이 아니라, 지루함입니다.",
+        body:[
+          "당신은 안전한 선택보다 이기는 선택을 고릅니다. 계산이 서지 않아도 일단 뛰어들고, 그 안에서 길을 만듭니다. 그 추진력은 사람을 끌어당기지만, 뒤처리는 늘 누군가의 몫이 됩니다.",
+          "문제는 이기고 나서입니다. 왜 이기고 싶었는지 기억나지 않는 순간이 옵니다. 성취 직후의 공허는 당신이 게을러서가 아니라, 목표를 ‘이기는 것’에 두었기 때문입니다. 이기면 목표가 사라지니까요.",
+          "위험 신호는 세 가지입니다. 쉬는 날이 불편하다. 대화가 자주 경쟁으로 흐른다. 진 사람에게 오래 마음이 남는다. 이 셋이 겹치면 당신의 에너지는 삶이 아니라 승부에 쓰이고 있는 것입니다."
+        ],
+        tip:{label:"바로 써먹는 처방", text:"이기기 전에 ‘이겨서 뭘 할지’ 한 줄을 정해두세요. 그리고 하루 20분은 결과가 없는 시간으로 비워두세요. 산책, 설거지, 아무것도 아닌 시간. 그 시간이 당신의 승부를 더 오래 가게 만듭니다."}
+      },
+      pattern:{
+        lead:"당신은 감정을 즉시 꺼내고 즉시 잊습니다. 상대는 그렇지 않습니다.",
+        body:[
+          "화가 나면 그 자리에서 말합니다. 끝나면 금방 풀리죠. 하지만 상대에게 남은 말은 시간이 지나도 그대로입니다. 당신이 잊은 말을 상대는 기억하고 있습니다.",
+          "연인에게는 속도를 요구합니다. 답이 빨리 나오지 않으면 답답해하고, 결정을 대신 내리려 합니다. 직장에서는 회의에서 결론을 서두릅니다. 당신이 옳은 경우가 많지만, 사람들은 결론보다 과정에서 상처를 받습니다.",
+          "당신이 가장 자주 쓰는 말은 “그래서 어떻게 할 건데”입니다. 이 말은 문제를 빨리 풀지만, 상대의 감정을 건너뜁니다."
+        ],
+        tip:{label:"한 번에 끊는 문장", text:"“내가 지금 이기고 싶은 건지, 같이 풀고 싶은 건지 잠깐 볼게.” 말하기 전에 이 문장을 속으로 한 번 읽어보세요. 3초면 충분합니다. 그 3초가 당신의 관계를 여러 번 구합니다."}
+      },
+      rival:{
+        lead:"당신과 상극인 유형은 ‘얼음 가면의 전략가’입니다.",
+        body:[
+          "이들은 반응하지 않습니다. 당신이 세게 밀어도 계산으로 받고, 감정을 꺼내도 결론으로 답합니다. 그 무반응 앞에서 당신은 이상하게 힘이 빠집니다. 싸울 대상이 없으면 이길 수도 없으니까요.",
+          "통하는 한 문장은 “네가 계산한 거 들려줘. 내가 그 위에서 뛸게”입니다. 그들의 계산을 인정하고 내 추진력을 얹으면, 둘의 조합은 꽤 강합니다. 절대 하지 말아야 할 것은 그들을 ‘겁쟁이’나 ‘계산적’이라고 몰아붙이는 일입니다. 그 말은 문을 닫게 만듭니다.",
+          "거리를 두어야 하는 신호는 세 가지입니다. 미루기만 하고 결정하지 않는다. 내 승부를 ‘굳이’라고 부른다. 내 감정에 반응 없이 결론만 말한다. 이 셋이 반복되면 당신은 혼자 싸우고 있는 것입니다."
+        ],
+        tip:{label:"관계를 지키는 한 줄", text:"“너는 어떻게 보고 있어? 나는 지금 앞으로 가고 싶어.” 속도를 내되 상대의 시야를 한 번 확인하는 문장입니다. 이 유형은 존중받는다고 느낄 때 가장 빠르게 당신 편이 됩니다."}
+      }
+    },
+    guardian:{
+      weak:{
+        lead:"당신의 ‘괜찮아’는 대답이 아니라 문입니다.",
+        body:[
+          "당신은 다정하지만, 마음의 문은 생각보다 두껍습니다. 상처를 보이면 약해 보일까 봐 웃어넘기고, ‘괜찮다’는 말로 대화를 끝냅니다. 그 벽은 당신을 지켜왔지만, 동시에 가장 외롭게 만듭니다.",
+          "더 아픈 건, 도움을 거절하고 나서 서운해한다는 점입니다. 누군가 알아채주길 바라면서 먼저 손을 내밀지 않습니다. 상대는 당신이 필요 없다고 믿고, 당신은 아무도 모른다고 생각합니다. 같은 순간에 서로 다른 결론을 내리는 거죠.",
+          "위험 신호는 세 가지입니다. 부탁을 거절한 뒤 마음이 상한다. 오래전 들은 말이 아직 남아 있다. 힘든 일을 아무에게도 말하지 않고 혼자 정리한다. 이 셋이 겹치면 당신은 버티는 능력이 아니라 버티는 습관을 쓰고 있는 것입니다."
+        ],
+        tip:{label:"바로 써먹는 처방", text:"작은 부탁 하나를 연습하세요. “물 좀 줘” 정도면 충분합니다. 부탁은 상대에게 부담을 주는 일이 아니라, 이 관계에 내 자리를 만드는 일입니다. 받는 연습이 있어야 주는 관계도 오래 갑니다."}
+      },
+      pattern:{
+        lead:"당신은 서운함을 말 대신 거리로 표현합니다.",
+        body:[
+          "상대가 들어올 만큼만 열어주고, 그 이상은 닫습니다. 화가 나면 연락을 줄이고 말수를 줄입니다. 상대는 왜인지 모른 채 기다리고, 당신은 알아차리지 못한 상대에게 더 서운해합니다.",
+          "보호받고 싶은 마음은 큰데, 보호를 요청하는 법을 배운 적이 없습니다. 그래서 대개 ‘내가 하면 된다’로 끝냅니다. 직장에서는 과부하를 혼자 지고, 연애에서는 괜찮은 사람으로 남습니다.",
+          "당신이 진짜 원하는 것은 해결이 아니라 ‘알아봐 주는 것’입니다. 그런데 그 말을 하지 않으면 아무도 알 수 없습니다."
+        ],
+        tip:{label:"한 번에 끊는 문장", text:"“나 지금 좀 서운해. 싸우자는 게 아니라 알아줬으면 해.” 이 문장은 상대를 공격하지 않으면서 당신의 상태를 정확히 알립니다. 벽을 허물지 않고 문을 여는 방법입니다."}
+      },
+      rival:{
+        lead:"당신과 상극인 유형은 ‘그림자 조율자’입니다.",
+        body:[
+          "이들은 사람을 읽고 움직입니다. 당신이 닫으려는 순간, 이미 이유를 알고 다가옵니다. 그래서 편하기도 하고 무섭기도 합니다. 내 벽이 통하지 않는 상대이기 때문입니다.",
+          "통하는 한 문장은 “내 말 다 듣고 판단해줘”입니다. 결론을 서두르지 말고 끝까지 들어달라고 요청하는 겁니다. 절대 하지 말아야 할 것은 떠보는 질문에 즉답하는 일입니다. 모르면 ‘아직 정리 안 됐어’라고 말해도 됩니다.",
+          "거리를 두어야 하는 신호는 세 가지입니다. 내가 말하기 전에 이미 결론을 말한다. 주변에서 내 이야기를 먼저 듣는다. 호의를 빚으로 만든다. 이 셋이 반복되면 당신의 벽은 지켜주는 것이 아니라 이용당하는 것이 됩니다."
+        ],
+        tip:{label:"관계를 지키는 한 줄", text:"“지금은 조금만 기다려줘. 정리되면 내가 먼저 말할게.” 이 유형은 기다림을 약점으로 보지 않습니다. 오히려 당신이 먼저 말할 때 가장 신뢰합니다."}
+      }
+    },
+    navigator:{
+      weak:{
+        lead:"당신이 깊이 들어간 곳에서, 돌아오는 길을 잃을 때가 있습니다.",
+        body:[
+          "당신은 사람들 사이에 있으면서도 늘 한 겹 안쪽에 있습니다. 남들이 지나치는 감정의 결을 오래 들여다보고, 그 깊이에서만 보이는 것을 봅니다. 그 능력은 대단하지만, 깊이는 돌아오는 길이 없는 곳이기도 합니다.",
+          "사람을 이해하지만 이해받지는 못합니다. 설명해도 핵심이 닿지 않는 느낌이 들면, 다음부터는 설명을 포기합니다. 그렇게 한 겹씩 더 들어갑니다.",
+          "위험 신호는 세 가지입니다. 새벽의 생각이 낮의 결정을 바꾼다. 대화가 끝난 뒤 혼자 오래 분석한다. ‘아무도 모를 것 같다’는 확신이 든다. 이 셋이 겹치면 당신은 이해가 아니라 고립을 선택하고 있는 것입니다."
+        ],
+        tip:{label:"바로 써먹는 처방", text:"생각을 밖으로 꺼내는 시간을 정하세요. 신뢰하는 한 사람에게 20분만 말해보는 것, 그리고 몸을 쓰는 시간 20분. 깊은 사람에게 필요한 건 더 깊은 생각이 아니라, 몸으로 돌아오는 문입니다."}
+      },
+      pattern:{
+        lead:"당신은 상대의 감정을 나보다 먼저 읽고, 대신 말해버립니다.",
+        body:[
+          "상대가 말하기 전에 무엇을 느끼는지 압니다. 그래서 배려한다고 대신 표현합니다. 그런데 상대는 자기 감정을 빼앗긴 기분이 들 수 있습니다. 이해가 빠를수록 상대가 말할 자리가 줄어듭니다.",
+          "연애에서는 ‘나를 다 알 거야’라는 기대가 있습니다. 상대가 모르면 실망하고, 실망을 말하지 않고 거리를 둡니다. 직장에서는 통찰을 말하지 않아 무시당합니다. 말하지 않은 통찰은 존재하지 않는 것과 같습니다.",
+          "당신이 원하는 것은 정답이 아니라, 같은 깊이에서 만나는 사람입니다. 그런데 그 사람은 당신이 문을 열어야만 들어올 수 있습니다."
+        ],
+        tip:{label:"한 번에 끊는 문장", text:"“내가 이해한 게 맞는지 확인하고 싶어. 아니면 말해줘.” 이 문장은 대신 말하는 습관을 멈추고, 상대에게 자기 자리를 돌려줍니다. 관계는 그 자리에서 훨씬 편안해집니다."}
+      },
+      rival:{
+        lead:"당신과 상극인 유형은 ‘미로의 설계자’입니다.",
+        body:[
+          "이들은 모든 것을 미리 계산합니다. 당신이 직감으로 보는 것을 그들은 경우의 수로 바꿉니다. 함께 있으면 내 통찰이 근거 없는 감상처럼 느껴집니다. 그게 가장 견디기 힘든 부분입니다.",
+          "통하는 한 문장은 “결론 말고, 그 결론이 두려운 이유부터 들려줘”입니다. 계산 뒤의 감정을 물으면, 그들은 처음으로 계획 밖의 이야기를 꺼냅니다. 절대 하지 말아야 할 것은 그들의 계획을 ‘감정 없다’고 공격하는 일입니다. 그 계획은 대개 두려움을 막는 방패입니다.",
+          "거리를 두어야 하는 신호는 세 가지입니다. 내 감정을 데이터로 환산한다. ‘그래서 결론이 뭐야’로 대화를 닫는다. 내 직감을 검증 대상으로 삼는다. 이 셋이 반복되면 당신은 계속 설명하는 쪽에 서게 됩니다."
+        ],
+        tip:{label:"관계를 지키는 한 줄", text:"“나는 아직 설명이 안 되는 게 있어. 그게 틀릴 수도 있어. 같이 좀 봐줄래?” 이 유형은 함께 검토하자는 말에 가장 잘 반응합니다. 당신의 깊이를 지키면서 그들의 힘을 빌리는 방법입니다."}
+      }
+    },
+    architect:{
+      weak:{
+        lead:"당신의 완벽한 계획이, 아무것도 시작하지 못하게 막을 때가 있습니다.",
+        body:[
+          "당신은 시작 전에 이미 다섯 가지 결말을 그려봅니다. 준비가 부족한 게 아니라, 준비할 것이 계속 보이는 겁니다. 그래서 착수는 늘 조금씩 늦어지고, 마감은 늘 몰립니다.",
+          "통제할 수 없는 것에 대한 불안이 큽니다. 그래서 최악의 경우를 먼저 말합니다. 당신에게는 대비이지만, 주변에는 비관으로 들립니다. 칭찬을 받아도 오래 기분이 좋지 않은 이유도 같습니다. 이면에 무엇이 있을지 먼저 계산하기 때문입니다.",
+          "위험 신호는 세 가지입니다. 계획만 세우다 시간이 다 간다. 최악의 경우를 먼저 입에 올린다. 좋은 일이 생겨도 다음 걱정이 먼저 든다. 이 셋이 겹치면 당신은 안전을 지키는 게 아니라 시작을 미루고 있는 것입니다."
+        ],
+        tip:{label:"바로 써먹는 처방", text:"‘60% 계획’ 규칙을 써보세요. 여섯 할이 준비되면 시작하고, 나머지는 하면서 채웁니다. 그리고 일부러 작은 실수를 하나 허용하세요. 실수해도 관계가 끊기지 않는다는 경험이 계획보다 강한 안전감을 만듭니다."}
+      },
+      pattern:{
+        lead:"당신은 애정도 계획합니다. 그래서 사랑이 업무가 될 때가 있습니다.",
+        body:[
+          "기념일은 완벽하게 준비합니다. 하지만 즉흥적인 데이트 제안에는 어색해합니다. 계획 밖의 시간이 불편하기 때문입니다. 상대는 당신의 성실함을 느끼지만, 설렘은 다른 곳에서 찾게 됩니다.",
+          "갈등이 생기면 감정보다 논리로 정리합니다. 상대는 이해는 되지만 위로는 받지 못했다고 느낍니다. 직장에서는 리스크를 정확히 짚는데, 그 정확함이 냉소로 들립니다.",
+          "계획이 틀어졌을 때 당신이 가장 먼저 하는 일은 수습입니다. 그 능력이 당신을 지켜왔지만, 동시에 ‘나는 혼자 감당한다’는 습관을 만들었습니다."
+        ],
+        tip:{label:"한 번에 끊는 문장", text:"“내가 지금 걱정하는 게 너 때문이 아니라, 계획이 흔들려서야.” 이 문장은 상대가 받는 상처를 크게 줄입니다. 당신의 불안을 상대의 문제로 만들지 않는 가장 쉬운 방법입니다."}
+      },
+      rival:{
+        lead:"당신과 상극인 유형은 ‘심연의 항해자’입니다.",
+        body:[
+          "이들은 계획 없이 들어갑니다. 직감으로 방향을 정하고, 그 자리에서 느끼는 대로 움직입니다. 당신이 다섯 가지 경우의 수를 세우는 동안, 그들은 이미 한 곳에 도착해 있습니다. 그래서 불안하고, 동시에 부럽습니다.",
+          "통하는 한 문장은 “네 직감이 맞으면 좋겠어. 그렇게 한번 가보자”입니다. 통제를 잠시 내려놓는 말이지만, 당신에게는 가장 어려운 문장이기도 합니다. 절대 하지 말아야 할 것은 그들의 직감을 ‘근거 없다’고 규정하는 일입니다. 그 말은 그들이 다시 문을 닫게 만듭니다.",
+          "거리를 두어야 하는 신호는 세 가지입니다. 약속을 즉흥적으로 바꾼다. 내 계획을 ‘답답하다’고 말한다. 결과에 대한 책임을 나에게만 둔다. 이 셋이 반복되면 당신은 계속 안전장치를 혼자 만들게 됩니다."
+        ],
+        tip:{label:"관계를 지키는 한 줄", text:"“네가 가고 싶은 곳이 어디야? 나는 그쪽으로 길을 만들어줄게.” 통제 대신 역할을 나누는 문장입니다. 이 유형은 당신의 계획을 싫어하는 게 아니라, 계획에 갇히는 걸 싫어합니다."}
+      }
+    }
+  };
+
+  /* ---------- 문항 ---------- */
+  var QUESTIONS = [
+    { cat:"관계", q:"단톡방에서 내 이름이 나왔는데,\n아무도 나에게 묻지 않았다.",
+      options:[
+        { t:"읽씹하고 넘긴다. 굳이 확인할 이유가 없다.", w:{c:1,a:0,s:3,i:1} },
+        { t:"대화 흐름을 조용히 저장해 두고, 나중에 쓴다.", w:{c:1,a:1,s:2,i:3} },
+        { t:"가볍게 농담을 던져 분위기를 내 쪽으로 되돌린다.", w:{c:1,a:1,s:0,i:2} },
+        { t:"누가 나를 건드렸는지 기억해 두고, 다음에 돌려준다.", w:{c:3,a:2,s:1,i:1} }
+      ]},
+    { cat:"일상", q:"회식 자리, 갑자기 정적이 흐른다.",
+      options:[
+        { t:"먼저 웃으며 화제를 바꾼다. 어색함은 내가 정리한다.", w:{c:1,a:1,s:0,i:2} },
+        { t:"누가 먼저 입을 여는지, 표정부터 지켜본다.", w:{c:1,a:0,s:1,i:3} },
+        { t:"속으로 상황을 정리하고 다음 판을 그린다.", w:{c:3,a:2,s:1,i:1} },
+        { t:"그 순간의 어색함이 오히려 재미있다.", w:{c:0,a:2,s:0,i:3} }
+      ]},
+    { cat:"비밀", q:"아무도 모르는 나의 습관",
+      options:[
+        { t:"화가 나도 마지막 한마디는 아낀다.", w:{c:3,a:1,s:3,i:1} },
+        { t:"사람들의 말투와 표정을 몰래 기억해 둔다.", w:{c:1,a:1,s:2,i:3} },
+        { t:"혼자 있을 때 미래의 시나리오를 여러 개 써 둔다.", w:{c:3,a:2,s:1,i:2} },
+        { t:"혼자 있을 때, 아무에게도 못 할 생각이 떠오른다.", w:{c:0,a:1,s:1,i:3} }
+      ]},
+    { cat:"관계", q:"누군가 나에게 약점을 털어놓는다.",
+      options:[
+        { t:"위로보다, 그 사람이 원하는 반응을 정확히 준다.", w:{c:1,a:1,s:1,i:3} },
+        { t:"들으면서 이 사람의 약점이 무엇인지 조용히 파악한다.", w:{c:2,a:2,s:2,i:3} },
+        { t:"나도 약점을 하나 꺼내 서로의 균형을 맞춘다.", w:{c:0,a:1,s:0,i:3} },
+        { t:"마음이 흔들리는 걸 들키지 않으려 더 차분해진다.", w:{c:1,a:0,s:3,i:1} }
+      ]},
+    { cat:"선택", q:"팀 회의에서 내 아이디어가 무시당했다.",
+      options:[
+        { t:"일단 넘기고, 결정된 뒤 조용히 뒤집을 방법을 찾는다.", w:{c:2,a:2,s:2,i:2} },
+        { t:"그 자리에서 논리로 정면 반박한다.", w:{c:1,a:3,s:0,i:1} },
+        { t:"기분은 접고, 끝난 뒤 개별로 설득한다.", w:{c:1,a:2,s:1,i:2} },
+        { t:"아무 말 없이, 그 사람이 실수할 지점을 지켜본다.", w:{c:2,a:1,s:3,i:2} }
+      ]},
+    { cat:"비밀", q:"사과해야 할 순간이 왔다.",
+      options:[
+        { t:"잘못은 인정하되, 최소한만 말한다.", w:{c:2,a:0,s:3,i:1} },
+        { t:"상대가 원하는 사과의 모양을 만들어서 건넨다.", w:{c:1,a:1,s:1,i:2} },
+        { t:"이 상황에서 누가 손해인지 먼저 따져본다.", w:{c:3,a:3,s:1,i:1} },
+        { t:"사과보다, 다음에 어떻게 할지를 말한다.", w:{c:2,a:2,s:2,i:1} }
+      ]},
+    { cat:"선택", q:"큰 기회와 안정,\n하나를 고른다면.",
+      options:[
+        { t:"계산이 서면 간다. 대신 손실 한도를 정해둔다.", w:{c:3,a:2,s:2,i:1} },
+        { t:"일단 뛰어들고, 나중에 수습한다.", w:{c:0,a:3,s:0,i:1} },
+        { t:"사람들이 나를 어떻게 볼지 먼저 상상한다.", w:{c:1,a:1,s:3,i:1} },
+        { t:"아무도 가지 않는 쪽을 고른다.", w:{c:0,a:1,s:1,i:3} }
+      ]},
+    { cat:"마지막", q:"아무도 보지 않는 방,\n거울 속 나를 본다.",
+      options:[
+        { t:"표정을 점검하고, 원하는 얼굴로 고쳐 쓴다.", w:{c:3,a:2,s:3,i:1} },
+        { t:"눈이 마주친 채로 한참 서 있는다.", w:{c:0,a:1,s:1,i:3} },
+        { t:"오늘 하루를 장면별로 되감아 본다.", w:{c:1,a:0,s:1,i:3} },
+        { t:"'이 정도면 됐다'고 스스로에게 말하고 불을 끈다.", w:{c:2,a:0,s:2,i:1} }
+      ]}
+  ];
+
+  var AXES = [
+    { key:"c", name:"냉철한 통제력", desc:"감정보다 구조를 먼저 본다" },
+    { key:"a", name:"이면의 야망", desc:"조용하지만 물러서지 않는다" },
+    { key:"s", name:"감정 차폐율", desc:"보여줄 감정의 양을 스스로 정한다" },
+    { key:"i", name:"직관적 통찰", desc:"말보다 결을 먼저 읽는다" }
+  ];
+
+  /* 축별 최대치는 '문항마다 가장 높은 선택지'의 합 (= 실제로 도달 가능한 상한) */
+  var MAX = {c:0,a:0,s:0,i:0};
+  QUESTIONS.forEach(function(q){
+    AXES.forEach(function(ax){
+      var peak = 0;
+      q.options.forEach(function(o){ if(o.w[ax.key] > peak) peak = o.w[ax.key]; });
+      MAX[ax.key] += peak;
+    });
+  });
+
+  /* ---------- 상태 ---------- */
+  var state = { step:0, answers:new Array(TOTAL).fill(null), type:null, indices:null, locked:false };
+
+  var screens = {
+    intro: document.getElementById("screen-intro"),
+    quiz: document.getElementById("screen-quiz"),
+    loading: document.getElementById("screen-loading"),
+    paid: document.getElementById("screen-paid"),
+    result: document.getElementById("screen-result")
+  };
+
+  function show(name){
+    Object.keys(screens).forEach(function(k){
+      screens[k].classList.toggle("is-active", k === name);
+    });
+    window.scrollTo(0,0);
+  }
+
+  /* ---------- 퀴즈 ---------- */
+  var qBlock = document.getElementById("q-block");
+  var qList = document.getElementById("q-options");
+
+  function renderQuestion(i, animate){
+    var q = QUESTIONS[i];
+    document.getElementById("q-cat").textContent = "Q" + (i+1) + " · " + q.cat;
+    document.getElementById("q-text").textContent = q.q;
+    document.getElementById("q-count").textContent = ("0" + (i+1)).slice(-2) + "/0" + TOTAL;
+    document.getElementById("q-fill").style.width = (i / TOTAL * 100) + "%";
+
+    var dots = document.getElementById("q-dots");
+    dots.innerHTML = "";
+    for(var d = 0; d < TOTAL; d++){
+      var dot = document.createElement("i");
+      if(state.answers[d] !== null) dot.className = "done";
+      if(d === i) dot.className = "now";
+      dots.appendChild(dot);
+    }
+
+    qList.innerHTML = "";
+    q.options.forEach(function(o, idx){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "option";
+      if(state.answers[i] === idx) b.classList.add("is-picked");
+      b.innerHTML = '<span class="opt-key">' + "ABCD".charAt(idx) + '</span><span class="opt-text"></span>';
+      b.querySelector(".opt-text").textContent = o.t;
+      b.addEventListener("click", function(){ choose(idx); });
+      qList.appendChild(b);
+    });
+
+    if(animate !== false){
+      qBlock.classList.remove("anim");
+      void qBlock.offsetWidth;
+      qBlock.classList.add("anim");
+      var opts = qList.querySelectorAll(".option");
+      for(var k=0;k<opts.length;k++){
+        opts[k].style.animation = "none";
+        void opts[k].offsetWidth;
+        opts[k].style.animation = "";
+      }
+    }
+  }
+
+  function choose(idx){
+    if(state.locked) return;
+    state.locked = true;
+    var i = state.step;
+    state.answers[i] = idx;
+    var opts = qList.querySelectorAll(".option");
+    for(var k=0;k<opts.length;k++) opts[k].classList.toggle("is-picked", k === idx);
+    document.getElementById("q-fill").style.width = ((i + 1) / TOTAL * 100) + "%";
+
+    setTimeout(function(){
+      state.locked = false;
+      if(i < TOTAL - 1){
+        state.step = i + 1;
+        renderQuestion(state.step);
+      } else {
+        startAnalysis();
+      }
+    }, 330);
+  }
+
+  function startAnalysis(){
+    show("loading");
+    var steps = document.getElementById("load-steps").children;
+    for(var k=0;k<steps.length;k++) steps[k].classList.toggle("on", k === 0);
+    setTimeout(function(){ if(steps[1]) steps[1].classList.add("on"); }, 480);
+    setTimeout(function(){ if(steps[2]) steps[2].classList.add("on"); }, 980);
+    setTimeout(function(){
+      compute();
+      renderResult();
+      show("result");
+      animateResult();
+    }, 1620);
+  }
+
+  /* ---------- 점수 ---------- */
+  /* 유형 모양(축의 상대적 굴곡) 유사도 — 동점일 때의 판정에 쓴다 */
+  function shapeScore(norm, sig){
+    var a = [], b = [], ma = 0, mb = 0, i;
+    AXES.forEach(function(ax){ ma += norm[ax.key]; mb += sig[ax.key] / 10; });
+    ma = ma / AXES.length; mb = mb / AXES.length;
+    AXES.forEach(function(ax){ a.push(norm[ax.key] - ma); b.push(sig[ax.key] / 10 - mb); });
+    var dot = 0, na = 0, nb = 0;
+    for(i = 0; i < a.length; i++){ dot += a[i] * b[i]; na += a[i] * a[i]; nb += b[i] * b[i]; }
+    return (na && nb) ? dot / Math.sqrt(na * nb) : 0;
+  }
+
+  function compute(){
+    var sum = {c:0,a:0,s:0,i:0};
+    state.answers.forEach(function(ai, qi){
+      if(ai === null) return;
+      var w = QUESTIONS[qi].options[ai].w;
+      AXES.forEach(function(ax){ sum[ax.key] += (w[ax.key] || 0); });
+    });
+
+    var norm = {};
+    AXES.forEach(function(ax){ norm[ax.key] = Math.min(1, sum[ax.key] / MAX[ax.key]); });
+
+    /* 1) 선택 패턴이 가장 가까운 유형  2) 동점이면 지수 모양이 닮은 쪽 */
+    var ranked = TYPES.map(function(t){
+      var diff = 0;
+      for(var i = 0; i < TOTAL; i++){ if(state.answers[i] !== t.key[i]) diff++; }
+      return { type:t, diff:diff, shape:shapeScore(norm, t.sig) };
+    }).sort(function(x, y){
+      if(x.diff !== y.diff) return x.diff - y.diff;
+      return y.shape - x.shape;
+    });
+
+    var indices = {};
+    AXES.forEach(function(ax){
+      indices[ax.key] = Math.max(34, Math.min(97, Math.round(39 + norm[ax.key] * 56)));
+    });
+
+    state.type = ranked[0].type;
+    state.secondary = ranked[1].type;
+    state.indices = indices;
+    saveType(state.type.id);
+  }
+
+  /* ---------- 결과 렌더 ---------- */
+  function renderResult(){
+    var t = state.type, idx = state.indices;
+    var n = TYPES.indexOf(t) + 1;
+
+    document.getElementById("res-eyebrow").innerHTML =
+      "TYPE 0" + n + " <span>· " + (PAID ? "심층 리포트" : "무료 결과") + "</span>";
+    document.getElementById("res-title").textContent = t.name;
+    document.getElementById("res-tag").textContent = t.tagline;
+
+    var sec = document.getElementById("res-second");
+    sec.innerHTML = "";
+    if(state.secondary){
+      sec.appendChild(document.createTextNode("숨은 조각 · "));
+      var b = document.createElement("b");
+      b.textContent = state.secondary.name;
+      sec.appendChild(b);
+    } else if(PAID) {
+      sec.textContent = "심층 리포트 3개 섹션이 아래에 열려 있습니다";
+    } else {
+      sec.textContent = "공유된 결과 · 아래 '다시 테스트'로 내 유형을 확인해보세요";
+    }
+
+    var bars = document.getElementById("bars");
+    bars.innerHTML = "";
+    AXES.forEach(function(ax, i){
+      var row = document.createElement("div");
+      row.className = "bar-row";
+      row.innerHTML =
+        '<div class="bar-top">' +
+          '<div class="bar-name">' + ax.name + '<em>' + ax.desc + '</em></div>' +
+          '<div class="bar-val"><span data-v="' + idx[ax.key] + '">0</span><small>%</small></div>' +
+        '</div>' +
+        '<div class="bar-track"><i class="bar-fill" data-w="' + idx[ax.key] + '"></i></div>';
+      bars.appendChild(row);
+    });
+
+    document.getElementById("res-summary").textContent = t.summary;
+    var shadow = document.getElementById("res-shadow");
+    shadow.innerHTML = "";
+    if(t.shadow){
+      var tag = document.createElement("b");
+      tag.textContent = "그림자";
+      shadow.appendChild(tag);
+      shadow.appendChild(document.createTextNode(t.shadow));
+    }
+
+    var chips = document.getElementById("res-chips");
+    chips.innerHTML = "";
+    t.keywords.forEach(function(kw){
+      var s = document.createElement("span");
+      s.textContent = "#" + kw;
+      chips.appendChild(s);
+    });
+
+    if(PAID) renderPaidBlock(t);
+  }
+
+  /* ---------- 심층 리포트 렌더 (결제 완료) ---------- */
+  var SECTIONS = [
+    {k:"weak", n:"01", t:"남들이 눈치채지 못하는 내 진짜 약점"},
+    {k:"pattern", n:"02", t:"연인·직장에서 나도 모르게 쓰는 심리 패턴"},
+    {k:"rival", n:"03", t:"나와 상극인 인간 유형과 대처법"}
+  ];
+
+  function esc(s){
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function saveType(id){ try{ localStorage.setItem(LS_KEY, id); }catch(e){} }
+  function savedType(){ try{ return localStorage.getItem(LS_KEY); }catch(e){ return null; } }
+  function typeById(id){
+    for(var i = 0; i < TYPES.length; i++){ if(TYPES[i].id === id) return TYPES[i]; }
+    return null;
+  }
+  function typeNo(t){ return ("0" + (TYPES.indexOf(t) + 1)).slice(-2); }
+
+  function indicesOf(t){
+    var idx = {};
+    AXES.forEach(function(ax){
+      idx[ax.key] = Math.max(34, Math.min(97, Math.round(39 + (t.sig[ax.key] / 10) * 56)));
+    });
+    return idx;
+  }
+
+  function renderPaidBlock(t){
+    var box = document.getElementById("paid-block");
+    var r = t && REPORTS[t.id];
+    if(!PAID || !r) return;
+    var html = "";
+    html += '<div class="paid-top">';
+    html += '<span class="lock open" aria-hidden="true">✓</span>';
+    html += '<h3>심층 리포트 · 전체 열람</h3>';
+    html += '<span class="tag">결제 완료</span>';
+    html += '</div>';
+    html += '<p class="paid-lead"><b>' + esc(t.name) + '</b> 유형의 3개 섹션입니다. 급하지 않게, 한 섹션씩 읽어보세요.</p>';
+    SECTIONS.forEach(function(s){
+      var d = r[s.k];
+      if(!d) return;
+      html += '<article class="report">';
+      html += '<div class="rc-head"><span class="num">' + s.n + '</span><h4 class="lc-title">' + s.t + '</h4></div>';
+      html += '<p class="rc-lead">' + esc(d.lead) + '</p>';
+      d.body.forEach(function(p){ html += '<p class="rc-p">' + esc(p) + '</p>'; });
+      html += '<div class="rc-tip"><b>' + esc(d.tip.label) + '</b><p>' + esc(d.tip.text) + '</p></div>';
+      html += '</article>';
+    });
+    html += '<div class="paid-foot"><p>이 리포트는 결제하신 링크로 <b>언제든 다시</b> 열 수 있습니다. 브라우저 즐겨찾기에 추가해 두면 바로 볼 수 있어요.</p></div>';
+    box.innerHTML = html;
+  }
+
+  function openPaidType(t, doSave){
+    if(!t) return;
+    state.type = t;
+    state.indices = indicesOf(t);
+    state.secondary = null;
+    if(doSave !== false) saveType(t.id);
+    renderResult();
+    show("result");
+    animateResult();
+  }
+
+  function renderPickList(){
+    var list = document.getElementById("pick-list");
+    if(!list) return;
+    list.innerHTML = "";
+    TYPES.forEach(function(t){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "pick";
+      b.innerHTML = '<span class="pk-i">' + typeNo(t) + '</span><span class="pk-t"><b></b><span></span></span><span class="pk-ar">›</span>';
+      b.querySelector("b").textContent = t.name;
+      b.querySelector(".pk-t span").textContent = t.tagline;
+      b.addEventListener("click", function(){ openPaidType(t, true); });
+      list.appendChild(b);
+    });
+  }
+
+  function animateResult(){
+    setTimeout(function(){
+      var fills = document.querySelectorAll(".bar-fill");
+      for(var i=0;i<fills.length;i++){
+        fills[i].style.width = fills[i].getAttribute("data-w") + "%";
+      }
+      var vals = document.querySelectorAll(".bar-val span");
+      for(var j=0;j<vals.length;j++) countUp(vals[j]);
+    }, 120);
+  }
+
+  function countUp(el){
+    var target = parseInt(el.getAttribute("data-v"), 10) || 0;
+    var start = performance.now(), dur = 900;
+    function tick(now){
+      var p = Math.min(1, (now - start) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased);
+      if(p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  /* ---------- 액션 ---------- */
+  document.getElementById("start-btn").addEventListener("click", function(){
+    state.step = 0;
+    state.answers = new Array(TOTAL).fill(null);
+    show("quiz");
+    renderQuestion(0);
+  });
+
+  document.getElementById("back-btn").addEventListener("click", function(){
+    if(state.step === 0){ show("intro"); return; }
+    state.step -= 1;
+    renderQuestion(state.step);
+  });
+
+  document.getElementById("retry-btn").addEventListener("click", function(){
+    state.step = 0;
+    state.answers = new Array(TOTAL).fill(null);
+    if(history.replaceState) history.replaceState(null, "", location.pathname + (PAID ? "?paid=1" : ""));
+    show("intro");
+  });
+
+  var toastEl = document.getElementById("toast"), toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("on"); }, 1900);
+  }
+
+  document.getElementById("copy-btn").addEventListener("click", function(){
+    var url = location.href.split("#")[0].split("?")[0] + "?t=" + state.type.id;
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = url;
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch(e){}
+      document.body.removeChild(ta);
+      toast("결과 링크를 복사했어요");
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ toast("결과 링크를 복사했어요"); }, fallback);
+    } else { fallback(); }
+  });
+
+  var modal = document.getElementById("modal");
+  document.getElementById("buy-btn").addEventListener("click", function(){
+    if(CHECKOUT_URL){ window.location.href = CHECKOUT_URL; return; }
+    modal.classList.add("open");
+  });
+  document.getElementById("modal-close").addEventListener("click", function(){
+    modal.classList.remove("open");
+  });
+  modal.addEventListener("click", function(e){
+    if(e.target === modal) modal.classList.remove("open");
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape") modal.classList.remove("open");
+  });
+
+  /* ---------- 공유 링크로 바로 결과 보기 ---------- */
+  (function initFromLink(){
+    var m = /[?&]t=([a-z]+)/.exec(location.search);
+    if(!m) return;
+    var t = null;
+    for(var i=0;i<TYPES.length;i++){ if(TYPES[i].id === m[1]) t = TYPES[i]; }
+    if(!t) return;
+    state.type = t;
+    var indices = {};
+    AXES.forEach(function(ax){
+      indices[ax.key] = Math.max(34, Math.min(97, Math.round(39 + (t.sig[ax.key] / 10) * 56)));
+    });
+    state.indices = indices;
+    state.secondary = null;
+    renderResult();
+    show("result");
+    animateResult();
+  })();
+
+  /* ---------- ?paid=1 로 들어온 경우 ---------- */
+  (function initPaid(){
+    if(!PAID) return;
+    var m = /[?&]t=([a-z]+)/.exec(location.search);
+    var t = m ? typeById(m[1]) : typeById(savedType());
+    if(t){ openPaidType(t, true); return; }
+    renderPickList();
+    show("paid");
+  })();
+
+  var paidTestBtn = document.getElementById("paid-test-btn");
+  if(paidTestBtn){
+    paidTestBtn.addEventListener("click", function(){
+      state.step = 0;
+      state.answers = new Array(TOTAL).fill(null);
+      show("intro");
+    });
+  }
+})();
+</script>
+</body>
+</html>
