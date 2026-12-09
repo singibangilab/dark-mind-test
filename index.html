@@ -11,6 +11,14 @@
 <meta property="og:description" content="8개의 질문이 당신이 숨겨온 본성과 그림자를 읽어냅니다. 결과는 무료.">
 <meta property="og:site_name" content="호기심연구소">
 <meta name="twitter:card" content="summary_large_image">
+<!-- Google tag (gtag.js) — GA4 다크 심리 테스트 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-R0D6DL0X78"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-R0D6DL0X78');
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
@@ -653,6 +661,11 @@
   var CHECKOUT_URL = "https://www.latpeed.com/products/UyWIv";
   var LS_KEY = "dmt_last_type";
 
+  /* ---------- GA4 이벤트 ---------- */
+  function track(name, params){
+    if(typeof gtag === "function") gtag("event", name, params || {});
+  }
+
   /* ---------- 유형 데이터 ---------- */
   var TYPES = [
     { id:"strategist", name:"얼음 가면의 전략가", tagline:"감정은 접고, 판은 읽습니다",
@@ -1096,6 +1109,7 @@
       renderResult();
       show("result");
       animateResult();
+      track("result_view", { event_category:"engagement", source:"test", result_type: state.type.id, result_name: state.type.name });
     }, 1620);
   }
 
@@ -1309,6 +1323,7 @@
     state.answers = new Array(TOTAL).fill(null);
     show("quiz");
     renderQuestion(0);
+    track("test_start", { event_category:"engagement", source:"intro" });
   });
 
   document.getElementById("back-btn").addEventListener("click", function(){
@@ -1351,6 +1366,7 @@
 
   var modal = document.getElementById("modal");
   document.getElementById("buy-btn").addEventListener("click", function(){
+    track("payment_click", { event_category:"conversion", value: 2900, currency: "KRW" });
     if(CHECKOUT_URL){ window.location.href = CHECKOUT_URL; return; }
     modal.classList.add("open");
   });
@@ -1381,6 +1397,7 @@
     renderResult();
     show("result");
     animateResult();
+    track("result_view", { event_category:"engagement", source:"share_link", result_type: t.id, result_name: t.name });
   })();
 
   /* ---------- ?paid=1 로 들어온 경우 ---------- */
@@ -1399,6 +1416,7 @@
       state.step = 0;
       state.answers = new Array(TOTAL).fill(null);
       show("intro");
+      track("test_start", { event_category:"engagement", source:"paid" });
     });
   }
 })();
