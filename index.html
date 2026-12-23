@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B0B10">
-<title>숨은 본성 테스트 — 호기심연구소</title>
+<title>숨은 본성 테스트 — 신기방기랩</title>
 <meta name="description" content="8개의 질문으로 읽는 나의 숨은 본성과 그림자. 1분이면 끝나는 무료 심리 테스트.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="숨은 본성 테스트 — 남들 앞에선 웃지만, 진짜 당신은 어떤 얼굴인가요?">
 <meta property="og:description" content="8개의 질문이 당신이 숨겨온 본성과 그림자를 읽어냅니다. 결과는 무료.">
-<meta property="og:site_name" content="호기심연구소">
+<meta property="og:site_name" content="신기방기랩">
 <meta name="twitter:card" content="summary_large_image">
 <!-- Google tag (gtag.js) — GA4 다크 심리 테스트 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-R0D6DL0X78"></script>
@@ -492,7 +492,7 @@
 
 <main class="app">
   <header class="top">
-    <div class="brand"><span class="mark" aria-hidden="true"></span>호기심연구소</div>
+    <div class="brand"><span class="mark" aria-hidden="true"></span>신기방기랩</div>
     <div class="top-tag">DARK MIND</div>
   </header>
 
@@ -521,7 +521,7 @@
     <button class="cta" id="start-btn" type="button">테스트 시작하기</button>
     <div class="social">
       <div class="avatars" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-<p>무료 결과 · 심층 리포트 <b>2,900원</b> (선택)</p>
+<p>무료 결과 · 심층 리포트 연말 기념 <b>1,900원</b> (선택)</p>
     </div>
     <p class="disclaimer">재미로 보는 심리 콘텐츠이며, 의학적 진단이 아닙니다.<br>결과 유형은 이 브라우저에만 저장되며, 어떤 개인정보도 수집하지 않습니다.<br>
     운영 신기방기랩 · 문의 <a href="https://www.instagram.com/singibangilab/" target="_blank" rel="noopener" style="color:inherit">인스타그램 @singibangilab</a><br>
@@ -629,14 +629,14 @@
       </article>
 
       <div class="sticky-cta">
-        <button class="cta" id="buy-btn" type="button">2,900원으로 전체 리포트 보기</button>
-        <p class="under"><b>3개 섹션 · 유형별 약 1,500자</b> · 결제 후 바로 열람</p>
+        <button class="cta" id="buy-btn" type="button">연말 기념 1,900원으로 전체 리포트 보기</button>
+        <p class="under">커피 한 잔보다 가벼운 가격 · <b>3개 섹션 · 유형별 약 1,500자</b><br>결제 후 바로 열람할 수 있어요. 전화번호는 결제 확인용으로만 쓰입니다.</p>
       </div>
     </div>
 
     <p class="foot">© 신기방기랩 · 재미로 보는 심리 콘텐츠이며, 의학적 진단이 아닙니다.<br>
     문의 <a href="https://www.instagram.com/singibangilab/" target="_blank" rel="noopener" style="color:inherit">인스타그램 @singibangilab</a><br>
-    심층 리포트는 디지털 콘텐츠 특성상 결제 후 환불이 어렵습니다. 결제 전 상품 설명을 확인해 주세요.</p>
+    <span style="font-size:9px;color:#4a445c">심층 리포트는 디지털 콘텐츠 특성상 결제 후 환불이 어렵습니다. 결제 전 상품 설명을 확인해 주세요.</span></p>
   </section>
 </main>
 
@@ -644,7 +644,7 @@
   <div class="modal-card">
     <div class="modal-ico" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#FFC2CE" stroke-width="1.7" stroke-linecap="round"><rect x="2.4" y="5.2" width="19.2" height="13.6" rx="3"/><path d="M2.4 10h19.2"/><path d="M6.4 15h3.2"/></svg></div>
     <h4 id="modal-title">래피드 결제 페이지 연결 예정</h4>
-    <p>지금 보고 계신 화면은 <b>시안</b>입니다.<br>정식 오픈 시 2,900원 결제 페이지로 연결됩니다.</p>
+    <p>지금 보고 계신 화면은 <b>시안</b>입니다.<br>정식 오픈 시 1,900원 결제 페이지로 연결됩니다.</p>
     <button class="m-cta" id="modal-close" type="button">확인</button>
     <p class="m-note">결제·환불 안내는 오픈 시 결제 페이지에서 제공됩니다.</p>
   </div>
@@ -1369,7 +1369,7 @@
 
   var modal = document.getElementById("modal");
   document.getElementById("buy-btn").addEventListener("click", function(){
-    track("payment_click", { event_category:"conversion", value: 2900, currency: "KRW" });
+    track("payment_click", { event_category:"conversion", value: 1900, currency: "KRW" });
     if(CHECKOUT_URL){ window.location.href = CHECKOUT_URL; return; }
     modal.classList.add("open");
   });
